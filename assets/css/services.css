@@ -1,0 +1,616 @@
+
+/* =========================================
+   GS MOTORS — SERVICES PAGE
+========================================= */
+
+
+/* =========================================
+   01. SERVICES HERO
+========================================= */
+
+.services-hero {
+  height: 100vh;
+  min-height: 680px;
+  padding-top: 150px;
+}
+
+.services-hero__image-layer {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  overflow: hidden;
+}
+
+.services-hero__image {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: center;
+}
+
+.services-hero__overlay {
+  background:
+    linear-gradient(
+      90deg,
+      rgb(23 25 22 / 86%) 0%,
+      rgb(23 25 22 / 66%) 35%,
+      rgb(23 25 22 / 22%) 75%,
+      rgb(23 25 22 / 10%) 100%
+    ),
+    linear-gradient(
+      0deg,
+      rgb(23 25 22 / 65%) 0%,
+      transparent 55%,
+      rgb(23 25 22 / 15%) 100%
+    );
+}
+
+.services-hero .hero__content {
+  max-width: 760px;
+}
+
+.services-hero .hero__title {
+  font-size: clamp(68px, 7.5vw, 112px);
+}
+
+.services-hero .hero__description {
+  max-width: 470px;
+}
+
+
+/* =========================================
+   02. SERVICES OVERVIEW
+========================================= */
+
+.services-overview {
+  position: relative;
+  z-index: 2;
+  padding-block: 130px;
+  background: var(--color-charcoal);
+  color: var(--color-cream);
+}
+
+.services-overview__header {
+  display: grid;
+  grid-template-columns: 1.4fr 0.6fr;
+  align-items: end;
+  gap: 60px;
+  margin-bottom: 65px;
+}
+
+.services-overview__header .section-eyebrow {
+  margin-bottom: 24px;
+}
+
+.services-overview__title {
+  max-width: 750px;
+}
+
+.services-overview__title span {
+  display: block;
+  color: var(--color-bronze);
+}
+
+.services-overview__description {
+  max-width: 380px;
+  margin: 0 0 5px auto;
+  color: rgb(233 223 201 / 65%);
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+.services-overview__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: 1px solid rgb(233 223 201 / 22%);
+}
+
+.overview-item {
+  position: relative;
+  min-height: 190px;
+  padding: 25px 28px 30px 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  color: var(--color-cream);
+  border-bottom: 1px solid rgb(233 223 201 / 22%);
+  transition: color 300ms ease;
+}
+
+.overview-item + .overview-item {
+  padding-left: 28px;
+  border-left: 1px solid rgb(233 223 201 / 22%);
+}
+
+.overview-item:hover {
+  color: var(--color-bronze);
+}
+
+.overview-item__number {
+  color: var(--color-olive);
+  font-size: 11px;
+  letter-spacing: 1.5px;
+}
+
+.overview-item__content h3 {
+  margin-bottom: 9px;
+  font-family: var(--font-heading);
+  font-size: 30px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.overview-item__content p {
+  margin: 0;
+  color: rgb(233 223 201 / 58%);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.overview-item__arrow {
+  position: absolute;
+  right: 25px;
+  top: 22px;
+  font-size: 21px;
+  transition: transform 300ms ease;
+}
+
+.overview-item:hover .overview-item__arrow {
+  transform: translate(4px, -4px);
+}
+
+
+/* =========================================
+   03. STICKY SERVICE SECTIONS
+========================================= */
+
+.services-stack {
+  position: relative;
+  isolation: isolate;
+  background: var(--color-charcoal);
+}
+
+/*
+  Each stage is taller than the visible panel.
+  This gives the panel enough scroll distance to stay pinned.
+  The negative margin creates the overlapping transition.
+*/
+
+.service-stage {
+  position: relative;
+  height: 200vh;
+  min-height: 1400px;
+}
+
+.service-stage + .service-stage {
+  margin-top: -100vh;
+}
+
+.service-stage--one {
+  z-index: 1;
+}
+
+.service-stage--two {
+  z-index: 2;
+}
+
+.service-stage--three {
+  z-index: 3;
+}
+
+.service-panel {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  min-height: 700px;
+  overflow: hidden;
+  background: var(--color-charcoal);
+  color: var(--color-cream);
+  border-top: 1px solid rgb(233 223 201 / 13%);
+}
+
+.service-stage--two .service-panel {
+  background: #1c1e19;
+}
+
+.service-stage--three .service-panel {
+  background: #20221d;
+}
+
+.service-panel__inner {
+  width: 100%;
+  max-width: var(--container-width);
+  height: 100%;
+  margin-inline: auto;
+  padding: 90px var(--page-padding);
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  align-items: center;
+  gap: clamp(40px, 7vw, 110px);
+}
+
+.service-panel__content {
+  max-width: 520px;
+}
+
+.service-panel__content .section-eyebrow {
+  margin-bottom: 28px;
+}
+
+.service-panel__title {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: clamp(55px, 5.5vw, 82px);
+  font-weight: 600;
+  line-height: 0.95;
+  letter-spacing: -1px;
+}
+
+.service-panel__title span {
+  display: block;
+  color: var(--color-bronze);
+}
+
+.service-panel__description {
+  max-width: 470px;
+  margin-top: 28px;
+  color: rgb(233 223 201 / 70%);
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+.service-panel__list {
+  display: grid;
+  gap: 0;
+  margin-top: 28px;
+  padding: 0;
+}
+
+.service-panel__list li {
+  position: relative;
+  padding: 12px 0 12px 22px;
+  border-bottom: 1px solid rgb(233 223 201 / 12%);
+  color: rgb(233 223 201 / 82%);
+  font-size: 12px;
+}
+
+.service-panel__list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 19px;
+  width: 6px;
+  height: 6px;
+  background: var(--color-bronze);
+  border-radius: 50%;
+}
+
+.service-panel__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 24px;
+  margin-top: 35px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--color-bronze);
+  color: var(--color-cream);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  transition: color 300ms ease;
+}
+
+.service-panel__link span {
+  font-size: 18px;
+  transition: transform 300ms ease;
+}
+
+.service-panel__link:hover {
+  color: var(--color-bronze);
+}
+
+.service-panel__link:hover span {
+  transform: translate(4px, -4px);
+}
+
+
+/* TRANSPARENT IMAGE VISUAL */
+
+.service-panel__visual {
+  position: relative;
+  width: 100%;
+  height: 75%;
+  min-height: 430px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.service-panel__image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-height: 650px;
+  object-fit: contain;
+  object-position: center;
+  filter: drop-shadow(0 25px 35px rgb(0 0 0 / 28%));
+  transition: transform 700ms cubic-bezier(0.2, 0.65, 0.3, 1);
+}
+
+.service-panel__visual:hover .service-panel__image {
+  transform: scale(1.035);
+}
+
+.service-panel__visual-label {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  color: var(--color-olive);
+  font-size: 10px;
+  letter-spacing: 1.5px;
+}
+
+.service-panel__visual-caption {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  color: var(--color-bronze);
+  font-family: var(--font-heading);
+  font-size: 16px;
+  letter-spacing: 2px;
+}
+
+
+/* =========================================
+   04. WORK PROCESS
+========================================= */
+
+.work-process {
+  position: relative;
+  z-index: 4;
+  padding-block: 130px;
+  background: var(--color-charcoal);
+  color: var(--color-cream);
+}
+
+.work-process__header {
+  margin-bottom: 75px;
+}
+
+.work-process__header .section-eyebrow {
+  margin-bottom: 24px;
+}
+
+.work-process__header .section-title span {
+  color: var(--color-bronze);
+}
+
+.work-process__layout {
+  display: grid;
+  grid-template-columns: 0.85fr 1.15fr;
+  align-items: center;
+  gap: clamp(50px, 8vw, 130px);
+}
+
+.work-process__content {
+  max-width: 550px;
+}
+
+.work-process__intro {
+  margin-bottom: 40px;
+  color: rgb(233 223 201 / 65%);
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+.process-step {
+  display: grid;
+  grid-template-columns: 48px 1fr;
+  gap: 20px;
+  padding-block: 24px;
+  border-top: 1px solid rgb(233 223 201 / 15%);
+}
+
+.process-step__number {
+  color: var(--color-bronze);
+  font-family: var(--font-heading);
+  font-size: 23px;
+}
+
+.process-step h3 {
+  margin: 0 0 9px;
+  font-family: var(--font-heading);
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+.process-step p {
+  margin: 0;
+  color: rgb(233 223 201 / 60%);
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+
+/* YOUR FUTURE ANIMATION AREA */
+
+.work-process__animation {
+  position: relative;
+  width: 100%;
+  min-height: 600px;
+}
+
+.work-process__animation-placeholder {
+  position: relative;
+  width: 100%;
+  height: 600px;
+  /* Add your Jeep animation here */
+}
+
+
+/* =========================================
+   05. ANCHOR SCROLL OFFSET
+========================================= */
+
+#services-overview,
+#restoration,
+#custom-builds,
+#sales-service,
+#work-process,
+#build-inquiry {
+  scroll-margin-top: 30px;
+}
+
+
+/* =========================================
+   06. REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .overview-item,
+  .overview-item__arrow,
+  .service-panel__image,
+  .service-panel__link,
+  .service-panel__link span {
+    transition: none;
+  }
+}
+
+
+
+/* =========================================
+   07. WORK PROCESS — JEEP EXPLODE ANIMATION
+========================================= */
+
+/* More room for the animation on desktop */
+@media (min-width: 901px) {
+  .work-process__layout {
+    grid-template-columns: minmax(0, 0.66fr) minmax(0, 1.34fr);
+    gap: clamp(30px, 3.5vw, 60px);
+  }
+}
+
+.work-process__animation {
+  min-height: 0;
+  display: flex;
+  align-items: center;
+}
+
+.work-process__animation-placeholder {
+  width: 100%;
+  height: auto;
+}
+
+.jx-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;   /* JS sets the real ratio from your frames */
+}
+
+.jx-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  /* soft edges so the frame blends into the page */
+  -webkit-mask-image:
+    linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent),
+    linear-gradient(180deg, transparent, #000 5%, #000 95%, transparent);
+  -webkit-mask-composite: source-in;
+          mask-image:
+    linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent),
+    linear-gradient(180deg, transparent, #000 5%, #000 95%, transparent);
+          mask-composite: intersect;
+}
+
+/* JS sizes this box to exactly match the drawn image */
+.jx-labels {
+  position: absolute;
+  pointer-events: none;
+}
+
+/* ----- Part labels ----- */
+
+.jx-label {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  opacity: 0;
+  transition: opacity 400ms ease;
+}
+
+.jx-label--right { transform: translate(-4.5px, -50%); }
+.jx-label--left  { flex-direction: row-reverse; transform: translate(calc(-100% + 4.5px), -50%); }
+.jx-label--up    { flex-direction: column-reverse; transform: translate(-50%, calc(-100% + 4.5px)); }
+.jx-label--down  { flex-direction: column; transform: translate(-50%, -4.5px); }
+
+.jx-label i {
+  flex: none;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--color-bronze);
+  box-shadow: 0 0 0 5px rgb(176 125 70 / 25%);
+}
+
+.jx-label b {
+  flex: none;
+  background: var(--color-bronze);
+  transition: width 500ms ease, height 500ms ease;
+}
+
+.jx-label--right b,
+.jx-label--left b  { width: 0; height: 1px; }
+
+.jx-label--up b,
+.jx-label--down b  { width: 1px; height: 0; }
+
+.jx-label.is-on { opacity: 1; }
+
+.jx-label.is-on.jx-label--right b,
+.jx-label.is-on.jx-label--left b  { width: var(--len, 44px); }
+
+.jx-label.is-on.jx-label--up b,
+.jx-label.is-on.jx-label--down b  { height: var(--len, 44px); }
+
+.jx-label span {
+  padding: 6px 12px;
+  background: rgb(23 25 22 / 85%);
+  border: 1px solid rgb(233 223 201 / 18%);
+  color: var(--color-cream);
+  font-family: var(--font-heading);
+  font-size: 12px;
+  letter-spacing: 2px;
+  white-space: nowrap;
+}
+
+/* ----- Loader and debug ----- */
+
+.jx-loader {
+  position: absolute;
+  left: 50%;
+  bottom: 6px;
+  transform: translateX(-50%);
+  color: var(--color-olive);
+  font-size: 10px;
+  letter-spacing: 2px;
+  transition: opacity 400ms ease;
+}
+
+.jx-loader.is-done { opacity: 0; }
+
+.jx-debug {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 5;
+  padding: 6px 10px;
+  background: #000;
+  color: #0f0;
+  font: 12px/1 monospace;
+}
+
+@media (max-width: 900px) {
+  .jx-label span { font-size: 10px; padding: 4px 8px; letter-spacing: 1px; }
+}

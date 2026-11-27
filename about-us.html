@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>About us | GS Motors</title>
+    <meta name="description" content="GS Motors builds custom Jeeps: off-road, overland, performance and full custom builds. Explore our featured builds and design your own Jeep.">
+    <link rel="canonical" href="https://gs-motor-works.netlify.app/about-us">
+    <meta name="robots" content="index, follow">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+
+    <meta property="og:title" content="About us | GS Motors">
+    <meta property="og:description" content="Custom off-road and classic Jeep builds.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://gs-motor-works.netlify.app/about-us">
+    <meta property="og:image" content="https://gs-motor-works.netlify.app/assets/images/og-image.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+
+
+    <!-- favicon -->
+    <link rel="icon" type="image/png" href="assets/images/favicon/favicon-32x32.png" sizes="32x32" />
+    <link rel="icon" type="image/png" href="assets/images/favicon/favicon-16x16.png" sizes="16x16" />
+    <!-- link -->
+    <link rel="stylesheet" href="assets/css/bootstrap.min.css">
+    <link rel='stylesheet' href='assets/css/font-awesome.css'>
+    <link rel='stylesheet' href='assets/css/aos.css'>
+    <link rel='stylesheet' href='assets/css/slick.css'>
+    <link rel="stylesheet" href="assets/css/fonts.css">
+    <link rel="stylesheet" href="assets/css/main.css">
+    <link rel="stylesheet" href="assets/css/about-us.css">
+    <link rel="stylesheet" href="assets/css/responsive.css">
+    <link rel="stylesheet" href="assets/css/about-us-responsive.css">
+</head>
+<body>
+
+
+    <header class="site-header">
+      <nav class="navbar container" aria-label="Main navigation">
+
+        <!-- Logo -->
+        <a href="index.html" class="navbar__logo" aria-label="GS Motors home">
+          <img
+            src="assets/images/logo-img.avif"
+            alt="GS Motors logo"
+          >
+        </a>
+
+        <!-- Desktop Navigation -->
+        <ul class="navbar__links" id="nav-links">
+          <li><a href="index.html" class="nav__link">Home</a></li>
+          <li><a href="our-builds-page.html" class="nav__link">Our Builds</a></li>
+          <li><a href="configuration-page.html" class="nav__link">Builds Your Own</a></li>
+          <li><a href="services.html" class="nav__link">Services</a></li>
+          <li><a href="about-us.html" class="nav__link active">About Us</a></li>
+        </ul>
+
+        <!-- Desktop Contact Button -->
+        <a href="contact.html" class="navbar__contact btn-arrow">
+          Get in Touch
+          <span aria-hidden="true">↗</span>
+        </a>
+
+        <!-- Mobile Hamburger -->
+        <button
+          class="navbar__toggle"
+          id="nav-toggle"
+          type="button"
+          aria-label="Open navigation"
+          aria-controls="mobile-drawer"
+          aria-expanded="false"
+        >
+          <span></span>
+          <span></span>
+        </button>
+
+      </nav>
+    </header>
+
+    <!-- Overlay -->
+    <div class="drawer-overlay" id="drawer-overlay"></div>
+
+    <!-- Mobile Drawer -->
+    <aside
+      class="mobile-drawer"
+      id="mobile-drawer"
+      aria-label="Mobile navigation"
+      aria-hidden="true"
+      inert
+    >
+      <div class="mobile-drawer__header">
+        <span class="mobile-drawer__title">MENU</span>
+
+        <button
+          class="mobile-drawer__close"
+          id="nav-close"
+          type="button"
+          aria-label="Close navigation"
+        >
+          &times;
+        </button>
+      </div>
+
+      <ul class="mobile-drawer__links">
+        <li><a href="index.html">Home <span>01</span></a></li>
+        <li><a href="our-builds-page.html">Our Builds <span>02</span></a></li>
+        <li><a href="configuration-page.html">Build Your Own <span>03</span></a></li>
+        <li><a href="services.html">Services <span>04</span></a></li>
+        <li><a href="about-us.html">About Us <span>05</span></a></li>
+      </ul>
+
+      <a href="contact.html" class="mobile-drawer__contact btn-arrow">
+        Get in Touch <span aria-hidden="true">↗</span>
+      </a>
+
+      <p class="mobile-drawer__footer">BUILT FOR THE UNFORGIVING.</p>
+    </aside>
+
+  <main class="au-page">
+
+    <!-- ================= 01 — HERO ================= -->
+    <section class="au-hero hero" id="about-hero" data-float-root>
+      <div class="au-hero__media">
+        <div class="au-hero__bg" data-float="-0.5">
+          <img src="assets/images/about-hero.avif" alt="A classic Willys Jeep inside a dark GS Motors workshop" fetchpriority="high">
+        </div>
+        <div class="au-hero__overlay"></div>
+      </div>
+
+      <div class="au-hero__container hero__container">
+        <p class="au-eyebrow section-eyebrow">The story behind GS Motors</p>
+
+        <h1 class="au-hero__title">
+          <span class="au-hero__line"><span style="--d:.15s">Built on heritage.</span></span>
+          <span class="au-hero__line"><span style="--d:.3s"><em>Driven by passion.</em></span></span>
+        </h1>
+
+        <p class="au-hero__desc">From timeless Jeep classics to purpose-built off-road machines, GS Motors is driven by a passion for automotive craftsmanship, individuality and capability.</p>
+
+        <div class="au-hero__actions">
+          <a href="our-builds-page.html" class="au-btn au-btn--primary btn-arrow">Explore Our Builds <span aria-hidden="true">↗</span></a>
+          <!-- change #build-inquiry to the real id of your Build Inquiry section -->
+          <a href="#build-inquiry" class="au-btn au-btn--ghost btn-arrow" data-scroll>Start Your Build <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+
+      <a href="#who-we-are" class="au-scroll-cue" data-scroll aria-label="Scroll to the next section">
+        <span>Scroll</span>
+        <span class="au-scroll-cue__line"></span>
+      </a>
+    </section>
+
+    <!-- ================= 02 — WHO WE ARE ================= -->
+    <section class="au-section au-section--base" id="who-we-are">
+      <div class="au-container section-container au-split au-split--who">
+
+        <div class="au-copy">
+          <p class="au-eyebrow section-eyebrow" data-reveal>Who we are</p>
+          <h2 class="au-title section-title" data-reveal style="--d:.08s">More than <em>just Jeeps.</em></h2>
+          <p class="au-text" data-reveal style="--d:.16s">At GS Motors, we bring classic Jeep character together with modern craftsmanship. From restoring timeless vehicles to creating custom off-road machines, our focus is on building vehicles with purpose, personality and capability.</p>
+          <p class="au-text" data-reveal style="--d:.24s">Every project starts with the vehicle itself: its history, its condition and what its owner wants to do with it. We restore what deserves to be kept and modify what needs to perform.</p>
+          <a href="services.html" class="au-link btn-arrow" data-reveal style="--d:.32s">Explore Our Services <span aria-hidden="true">↗</span></a>
+        </div>
+
+        <div class="au-stage au-stage--who" data-float-root>
+          <figure class="au-float au-float--main" data-float="0.12" data-x="-14">
+            <div class="au-clip"><img src="assets/images/about-who-we-are.avif" alt="A classic Willys Jeep being restored in the GS Motors workshop" loading="lazy"></div>
+          </figure>
+          <figure class="au-float au-float--inset" data-float="0.34" data-x="22" data-rotate="-1.6">
+            <div class="au-clip" style="--d:.25s"><img src="assets/images/about-who-we-are-detail.avif" alt="Close-up of a Jeep engine bay detail" loading="lazy"></div>
+            <figcaption class="au-cap">Restoration detail</figcaption>
+          </figure>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ================= 03 — OUR STORY ================= -->
+    <section class="au-section au-section--alt" id="our-story">
+      <div class="au-container section-container au-split au-split--story">
+
+        <div class="au-copy">
+          <p class="au-eyebrow section-eyebrow" data-reveal>Our journey</p>
+          <h2 class="au-title section-title" data-reveal style="--d:.08s">A legacy that <em>keeps moving.</em></h2>
+
+          <!-- PLACEHOLDER COPY: replace each bracketed paragraph with the owner's real history.
+               Do not publish dates, milestones or awards until they are confirmed. -->
+          <p class="au-text au-text--placeholder" data-reveal style="--d:.16s">[PLACEHOLDER — How GS Motors began: who started it, where, and why.]</p>
+          <p class="au-text au-text--placeholder" data-reveal style="--d:.24s">[PLACEHOLDER — What inspired the company and its connection with classic Jeeps.]</p>
+          <p class="au-text au-text--placeholder" data-reveal style="--d:.32s">[PLACEHOLDER — How the work and capabilities have developed, and the vision for the future.]</p>
+        </div>
+
+        <div class="au-stage au-stage--story" data-float-root>
+          <span class="au-stage__rule" aria-hidden="true"></span>
+          <figure class="au-float au-float--main" data-float="0.16" data-x="14" data-rotate="1.2" data-scale="0.03">
+            <div class="au-clip"><img src="assets/images/about-our-story.avif" alt="A vintage Willys Jeep in a historic workshop setting" loading="lazy"></div>
+          </figure>
+          <figure class="au-float au-float--inset" data-float="0.4" data-x="-26" data-rotate="-2">
+            <div class="au-clip" style="--d:.25s"><img src="assets/images/about-our-story-detail.avif" alt="Vintage Jeep detail" loading="lazy"></div>
+            <figcaption class="au-cap">[Caption / year to be provided]</figcaption>
+          </figure>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ================= 04 — WHAT DRIVES US ================= -->
+    <section class="au-section au-section--base" id="what-drives-us">
+      <div class="au-container section-container">
+
+        <div class="au-drives__head">
+          <div>
+            <p class="au-eyebrow section-eyebrow" data-reveal>Our philosophy</p>
+            <h2 class="au-title section-title" data-reveal style="--d:.08s">What drives <em>everything we build.</em></h2>
+          </div>
+          <p class="au-text" data-reveal style="--d:.16s">Our commitment is simple: build vehicles properly. That means honest materials, careful work and respect for the machines we put our hands on.</p>
+        </div>
+
+        <div class="au-values">
+
+          <article class="au-value">
+            <div class="au-value__top">
+              <span class="au-value__index">01</span>
+              <svg class="au-value__icon" viewBox="0 0 48 48" aria-hidden="true">
+                <circle cx="24" cy="24" r="14"/><circle cx="24" cy="24" r="3"/>
+                <path d="M24 6v6M24 36v6M6 24h6M36 24h6"/>
+              </svg>
+            </div>
+            <h3 class="au-value__title">Craftsmanship</h3>
+            <p class="au-value__text">Every detail matters. We believe great vehicles are built through precision, patience and attention to the smallest details.</p>
+          </article>
+
+          <article class="au-value" style="--d:.15s">
+            <div class="au-value__top">
+              <span class="au-value__index">02</span>
+              <svg class="au-value__icon" viewBox="0 0 48 48" aria-hidden="true">
+                <path d="M24 5l16 6v11c0 10-7 17-16 21C15 39 8 32 8 22V11z"/>
+                <path d="M17 24l5 5 9-10"/>
+              </svg>
+            </div>
+            <h3 class="au-value__title">Authenticity</h3>
+            <p class="au-value__text">We respect the heritage and character of classic Jeeps while giving every vehicle its own identity.</p>
+          </article>
+
+          <article class="au-value" style="--d:.3s">
+            <div class="au-value__top">
+              <span class="au-value__index">03</span>
+              <svg class="au-value__icon" viewBox="0 0 48 48" aria-hidden="true">
+                <path d="M4 40l13-22 8 12 5-7 14 17z"/><path d="M13 24l4-6 4 6"/>
+              </svg>
+            </div>
+            <h3 class="au-value__title">Capability</h3>
+            <p class="au-value__text">We build with purpose, creating machines that are ready to perform beyond the ordinary.</p>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 05 — THE PEOPLE ================= -->
+    <section class="au-section au-section--alt" id="our-people">
+      <div class="au-container section-container au-split au-split--team">
+
+        <div class="au-stage au-stage--team" data-float-root>
+          <figure class="au-float au-float--main" data-float="0.14" data-x="-12" data-rotate="-1">
+            <div class="au-clip"><img src="assets/images/about-team.avif" alt="The GS Motors team working on a Jeep in the workshop"></div>
+          </figure>
+          <figure class="au-float au-float--inset" data-float="0.38" data-x="24" data-rotate="2">
+            <div class="au-clip" style="--d:.25s"><img src="assets/images/about-team-detail.avif" alt="Hands at work on a Jeep build"></div>
+            <figcaption class="au-cap">In the workshop</figcaption>
+          </figure>
+        </div>
+
+        <div class="au-copy">
+          <p class="au-eyebrow section-eyebrow" data-reveal>The people behind the craft</p>
+          <h2 class="au-title section-title" data-reveal style="--d:.08s">Built by hands that <em>know Jeeps.</em></h2>
+          <p class="au-text" data-reveal style="--d:.16s">Behind every vehicle is a team that understands the importance of quality, precision and passion. It is the people, their experience and their dedication that bring every project to life.</p>
+          <!-- PLACEHOLDER: replace with verified details about the team's skills and approach.
+               No names, qualifications or team size until confirmed. -->
+          <p class="au-text au-text--placeholder" data-reveal style="--d:.24s">[PLACEHOLDER — Supporting paragraph about the team's skills, approach and commitment.]</p>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- BUILD INQUIRY -->
+    <section class="build-inquiry" id="build-inquiry">
+      <div class="section-container">
+      
+        <div class="build-inquiry__layout">
+        
+          <div class="build-inquiry__content">
+            <span class="section-eyebrow">YOUR VISION. OUR CRAFT.</span>
+          
+            <h2 class="section-title build-inquiry__title">
+              YOUR NEXT
+              <span>LEGEND STARTS HERE.</span>
+            </h2>
+          
+            <p class="build-inquiry__description">
+              Whether you're restoring a classic, creating a custom
+              machine or looking for expert Jeep care, tell us what
+              you have in mind.
+            </p>
+          
+            <div class="build-inquiry__details">
+              <span>01 — SHARE YOUR VISION</span>
+              <span>02 — DISCUSS THE BUILD</span>
+              <span>03 — MAKE IT REAL</span>
+            </div>
+          </div>
+        
+          <form class="build-inquiry__form" action="contact.html" method="GET">
+          
+            <div class="build-inquiry__form-heading">
+              <span>LET'S TALK MACHINES</span>
+              <span>GET IN TOUCH ↗</span>
+            </div>
+          
+            <div class="build-inquiry__field">
+              <label for="inquiry-name">YOUR NAME</label>
+              <input
+                id="inquiry-name"
+                name="name"
+                type="text"
+                placeholder="Enter your name"
+                autocomplete="name"
+                required
+              >
+            </div>
+          
+            <div class="build-inquiry__field">
+              <label for="inquiry-email">EMAIL ADDRESS</label>
+              <input
+                id="inquiry-email"
+                name="email"
+                type="email"
+                placeholder="you@example.com"
+                autocomplete="email"
+                required
+              >
+            </div>
+          
+            <div class="build-inquiry__field">
+              <label for="inquiry-service">WHAT DO YOU HAVE IN MIND?</label>
+              <select id="inquiry-service" name="service" required>
+                <option value="" disabled selected>Select a service</option>
+                <option value="restoration">Classic Jeep Restoration</option>
+                <option value="custom-build">Custom Jeep Build</option>
+                <option value="sales">Jeep Sales</option>
+                <option value="service">Repairs & Service</option>
+              </select>
+            </div>
+          
+            <div class="build-inquiry__field">
+              <label for="inquiry-message">TELL US A LITTLE MORE</label>
+              <textarea
+                id="inquiry-message"
+                name="message"
+                rows="3"
+                placeholder="Describe your idea or requirements..."
+              ></textarea>
+            </div>
+          
+            <button type="submit" class="build-inquiry__submit">
+              CONTINUE YOUR INQUIRY
+              <span aria-hidden="true">↗</span>
+            </button>
+          
+            <p class="build-inquiry__note">
+              Every great build starts with a conversation.
+            </p>
+          
+          </form>
+        
+        </div>
+      </div>
+    </section>
+
+
+    <!-- GS MOTORS FOOTER -->
+    <footer class="site-footer" id="site-footer">
+    
+      <div class="site-footer__top section-container">
+      
+        <div class="site-footer__brand">
+          <a href="index.html" aria-label="GS Motors home">
+            <img src="assets/images/logo-img.avif" alt="GS Motors">
+          </a>
+        
+          <p>
+            Custom builds. Real adventures.<br>
+            At GS Motors, we create off-road vehicles
+            engineered for the wild and built to take you further.
+          </p>
+        
+          <span class="site-footer__tagline">
+            <i></i> BUILT FOR THE UNFORGIVING.
+          </span>
+        </div>
+      
+        <div class="site-footer__column">
+          <h3>QUICK LINKS</h3>
+          <a href="index.html">Home</a>
+          <a href="our-builds-page.html">Our Builds</a>
+          <a href="configuration-page.html">Build Your Own</a>
+          <a href="services.html">Services</a>
+          <a href="about-us.html" aria-current="page">About Us</a>
+          <a href="contact.html">Build Inquiry</a>
+        </div>
+      
+        <div class="site-footer__column site-footer__contact">
+          <h3>CONTACT</h3>
+          <a href="contact.html">Get in touch with us<span>↗</span></a>
+          <a href="mailto:info@gsmotors.com">Email us <span>↗</span></a>
+        </div>
+      
+        <div class="site-footer__column site-footer__social">
+          <h3>STAY CONNECTED</h3>
+          <p>Follow our journey and discover our latest builds.</p>
+        
+          <div class="site-footer__social-links">
+            <!-- Replace # with your actual social profile URLs -->
+            <a href="#" aria-label="Instagram">IG</a>
+            <a href="#" aria-label="Facebook">FB</a>
+            <a href="#" aria-label="YouTube">YT</a>
+          </div>
+        </div>
+      
+      </div>
+    
+      <div class="site-footer__legal section-container">
+        <span>© <span id="footer-year">2026</span> GS Motors. All rights reserved.</span>
+      
+        <div>
+          <a href="javascript:void(0);">Privacy Policy</a>
+          <span class="site-footer__separator">/</span>
+          <a href="javascript:void(0);">Terms of Service</a>
+        </div>
+      </div>
+    
+      <!-- Cinematic landscape and single looping Jeep -->
+      <div class="site-footer__scene" aria-label="A Jeep travelling across a mountain landscape">
+        <div class="site-footer__landscape"></div>
+        <div class="site-footer__ground">
+            <img
+            class="site-footer__rocky-ground"
+            src="assets/images/footer-ground.avif"
+            alt=""
+            aria-hidden="true"
+          >
+        </div>
+      
+        <div class="site-footer__jeep-track" aria-hidden="true">
+          <div class="site-footer__jeep-rig">
+          
+            <!-- Dust (rendered behind the Jeep) -->
+            <div class="site-footer__dust site-footer__dust--rear">
+              <i></i><i></i><i></i><i></i><i></i><i></i>
+            </div>
+            <div class="site-footer__dust site-footer__dust--front">
+              <i></i><i></i><i></i><i></i>
+            </div>
+          
+            <div class="site-footer__jeep-body">
+              <img class="site-footer__jeep" src="assets/images/footer-jeep.avif" alt="">
+            </div>
+          
+          </div>
+        </div>
+      
+        <div class="site-footer__scene-fade"></div>
+      </div>
+    
+    </footer>
+
+  <!-- partial -->
+    <script src="assets/js/jquery.js"></script>
+    <script src="assets/js/bootstrap.min.js"></script>
+    <script src="assets/js/equalheight.js"></script>
+    <script src='assets/js/aos.js'></script>
+    <script src='assets/js/slick.js'></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src='https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/MotionPathPlugin.min.js'></script>
+    <script src='https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/DrawSVGPlugin.min.js'></script>
+    <!--CARD STICKY JS -->
+    <script src='assets/js/aat.min.js'></script>
+    <script src="assets/js/script.js"></script>
+    <script src="assets/js/about-us.js"></script>
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "GS Motors",
+      "url": "https://gs-motor-works.netlify.app/about-us",
+      "logo": "https://gs-motor-works.netlify.app/assets/images/logo.png",
+      "description": "Custom Jeep builds and off-road modifications."
+    }
+    </script>
+
+</body>
+</html>

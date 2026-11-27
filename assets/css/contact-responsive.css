@@ -1,0 +1,184 @@
+/* =====================================================================
+   GS MOTORS — CONTACT PAGE · RESPONSIVE LAYER
+   ---------------------------------------------------------------------
+   HOW TO USE
+   Link this file LAST, after contact.css and responsive.css:
+
+     <link rel="stylesheet" href="assets/css/contact.css">
+     <link rel="stylesheet" href="assets/css/responsive.css">
+     <link rel="stylesheet" href="assets/css/contact-responsive.css">
+
+   - Desktop (1024px and up) is not changed.
+   - Every rule starts with .contact-page so it beats the base file and
+     stays on this page only.
+   - It replaces the duplicated 767px / 575px rules in contact.css, so
+     you can leave those in place (these simply win) or delete them.
+   - Uses --navbar-height from main.css, so if you resize the navbar on
+     mobile, the hero spacing follows automatically.
+
+   BREAKPOINTS
+     1023px  tablets
+      767px  large phones
+      575px  phones
+   ===================================================================== */
+
+
+/* =====================================================================
+   ≤ 1023px — TABLETS
+   ===================================================================== */
+@media (max-width: 1023px) {
+
+  /* Hero: keep the title clear of the absolute-positioned header */
+  .contact-page .contact-hero {
+    min-height: 560px;
+    padding: calc(var(--navbar-height, 116px) + 30px) 0 80px;
+  }
+  .contact-page .contact-hero p { max-width: 520px; }
+
+  /* Form section */
+  .contact-page .contact-section { padding: 90px 0 110px; }
+  .contact-page .contact-section__intro { margin-bottom: 48px; }
+  .contact-page .contact-form__grid { gap: 28px; }
+
+  /* Decorative tyre track scales down */
+  .contact-page .contact-tyre-track {
+    width: clamp(240px, 36vw, 320px);
+    top: -110px;
+    left: 10px;
+  }
+}
+
+
+/* =====================================================================
+   ≤ 767px — LARGE PHONES
+   ===================================================================== */
+@media (max-width: 767px) {
+
+  /* ---------- Hero ---------- */
+  .contact-page .contact-hero {
+    min-height: 460px;
+    padding: calc(var(--navbar-height, 116px) + 24px) 0 64px;
+    background-position: 60% center;
+  }
+  /* Text now spans the whole width, so add an even dark layer
+     (the base gradient only darkens the left side) */
+  .contact-page .contact-hero__overlay {
+    background:
+      linear-gradient(0deg, #171916 0%, transparent 35%),
+      linear-gradient(rgba(23, 25, 22, 0.38), rgba(23, 25, 22, 0.38));
+  }
+  /* One smooth size from 320px to 767px (replaces the stepped 48px / 11vw rules) */
+  .contact-page .contact-hero h1 {
+    font-size: clamp(40px, 12vw, 72px);
+    margin: 18px 0;
+  }
+  .contact-page .contact-hero p { max-width: 100%; font-size: 14.5px; line-height: 1.75; }
+
+  /* ---------- Form section ---------- */
+  .contact-page .contact-section { padding: 68px 0 84px; }
+  .contact-page .contact-section__intro { margin-bottom: 36px; }
+  .contact-page .contact-section__intro h2 {
+    font-size: clamp(32px, 9vw, 46px);
+    margin: 16px 0;
+  }
+  .contact-page .contact-section__intro p { font-size: 14.5px; }
+
+  .contact-page .contact-form__grid {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+  .contact-page .contact-field--full { grid-column: auto; }
+  .contact-page .contact-field { gap: 10px; }
+
+  /* 16px stops iOS Safari zooming the page when a field is tapped */
+  .contact-page .contact-field input,
+  .contact-page .contact-field select,
+  .contact-page .contact-field textarea {
+    font-size: 16px;
+    padding: 15px 16px;
+  }
+  .contact-page .contact-field input,
+  .contact-page .contact-field select { min-height: 54px; }
+  .contact-page .contact-field textarea { min-height: 130px; }
+
+  /* Dark native pickers / dropdowns on phones */
+  .contact-page .contact-field input,
+  .contact-page .contact-field select,
+  .contact-page .contact-field textarea { color-scheme: dark; }
+
+  /* Autofill (very common on phones) otherwise paints a white box */
+  .contact-page .contact-field input:-webkit-autofill,
+  .contact-page .contact-field input:-webkit-autofill:focus,
+  .contact-page .contact-field textarea:-webkit-autofill {
+    -webkit-text-fill-color: #E9DFC9;
+    caret-color: #E9DFC9;
+    box-shadow: 0 0 0 1000px #171916 inset;
+  }
+
+  .contact-page .contact-submit { margin-top: 32px; }
+
+  /* Decorative tyre track */
+  .contact-page .contact-tyre-track {
+    width: 240px;
+    top: -100px;
+    left: -90px;
+    opacity: 0.12;
+  }
+}
+
+
+/* =====================================================================
+   ≤ 575px — PHONES
+   ===================================================================== */
+@media (max-width: 575px) {
+
+  .contact-page .contact-hero { min-height: 420px; padding-bottom: 56px; }
+  .contact-page .contact-section { padding: 60px 0 76px; }
+
+  /* Easy full-width tap target for the main action */
+  .contact-page .contact-submit {
+    width: 100%;
+    min-height: 54px;
+  }
+}
+
+
+/* =====================================================================
+   LANDSCAPE PHONES / SHORT SCREENS
+   ===================================================================== */
+@media (max-height: 500px) and (orientation: landscape) {
+  .contact-page .contact-hero {
+    min-height: 0;
+    padding: calc(var(--navbar-height, 116px) + 10px) 0 48px;
+  }
+  .contact-page .contact-hero h1 { font-size: clamp(38px, 11vh, 60px); }
+}
+
+
+/* =====================================================================
+   OPTIONAL — only if the "SEND ENQUIRY" button looks like a plain grey
+   browser button. Neither contact.css nor main.css styles .contact-submit
+   (colors/border), so you may have styled it elsewhere. Uncomment to use;
+   it matches the cream button used on the rest of the site.
+   ===================================================================== */
+/*
+.contact-page .contact-submit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 18px 24px;
+  border: 0;
+  background: var(--color-cream);
+  color: var(--color-charcoal);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  transition: background 250ms ease, color 250ms ease;
+}
+.contact-page .contact-submit:hover {
+  background: var(--color-bronze);
+  color: #fff;
+}
+*/

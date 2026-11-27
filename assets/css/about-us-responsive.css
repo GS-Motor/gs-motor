@@ -1,0 +1,286 @@
+/* =====================================================================
+   GS MOTORS — ABOUT US PAGE · RESPONSIVE LAYER
+   ---------------------------------------------------------------------
+   HOW TO USE
+   Link this file LAST, after about-us.css (and after responsive.css):
+
+     <link rel="stylesheet" href="assets/css/about-us.css">
+     <link rel="stylesheet" href="assets/css/responsive.css">
+     <link rel="stylesheet" href="assets/css/about-us-responsive.css">
+
+   - Desktop (1200px and up) is NOT changed.
+   - Every rule is prefixed with .au-page so it beats the base file's
+     specificity and never leaks into other pages.
+   - The collage images (.au-float) are moved by about-us.js through an
+     inline transform, so this file never sets transform on them. The
+     parallax, reveals, clip-path image masks and hero entrance keep
+     working at every size.
+   - Collage stages now scale with their width using aspect-ratio
+     (instead of fixed pixel heights), so they stay in proportion on
+     every screen.
+
+   BREAKPOINTS
+     1199px  small laptop / tablet landscape (fluid collage)
+     1023px  tablet portrait (stacked layout)
+      767px  large phones
+      575px  phones
+      380px  small phones
+   ===================================================================== */
+
+/* Safety net: never allow sideways scroll from parallax drift */
+.au-page { overflow-x: clip; }
+
+
+/* =====================================================================
+   ≤ 1199px — SMALL LAPTOP / TABLET LANDSCAPE
+   Collage stages become fluid. Proportions match the desktop design
+   (designed at a ~600px wide stage).
+   ===================================================================== */
+@media (max-width: 1199px) {
+
+  .au-page .au-stage { min-height: 0; }
+  .au-page .au-stage--who   { aspect-ratio: 600 / 640; }
+  .au-page .au-stage--story { aspect-ratio: 600 / 680; }
+  .au-page .au-stage--team  { aspect-ratio: 600 / 640; }
+
+  /* Images fill the ratio-based frames */
+  .au-page .au-stage .au-clip img { position: absolute; inset: 0; }
+
+  /* WHO WE ARE */
+  .au-page .au-stage--who .au-float--main { width: 84%; }
+  .au-page .au-stage--who .au-float--main .au-clip { height: auto; aspect-ratio: 504 / 500; }
+  .au-page .au-stage--who .au-float--inset { width: 44%; }
+  .au-page .au-stage--who .au-float--inset .au-clip { height: auto; aspect-ratio: 264 / 270; }
+
+  /* OUR STORY */
+  .au-page .au-stage--story .au-float--main { width: 82%; }
+  .au-page .au-stage--story .au-float--main .au-clip { height: auto; aspect-ratio: 492 / 560; }
+  .au-page .au-stage--story .au-float--inset { width: 40%; bottom: 1.5%; }
+  .au-page .au-stage--story .au-float--inset .au-clip { height: auto; aspect-ratio: 1 / 1; }
+
+  /* THE PEOPLE */
+  .au-page .au-stage--team .au-float--main { top: 6.25%; width: 80%; }
+  .au-page .au-stage--team .au-float--main .au-clip { height: auto; aspect-ratio: 480 / 560; }
+  .au-page .au-stage--team .au-float--inset { width: 38%; }
+  .au-page .au-stage--team .au-float--inset .au-clip { height: auto; aspect-ratio: 228 / 250; }
+}
+
+
+/* =====================================================================
+   ≤ 1023px — TABLET PORTRAIT (everything stacks)
+   ===================================================================== */
+@media (max-width: 1023px) {
+
+  /* ---------- Hero ---------- */
+  .au-page .au-hero {
+    height: auto;
+    min-height: 650px;
+    min-height: max(650px, 100svh);
+    padding-top: 0;               /* main.css adds 150px for desktop */
+  }
+  .au-page .au-hero__container { height: auto; }
+  .au-page .au-hero__bg { inset: -12% 0; }  /* more room for parallax */
+  .au-page .au-scroll-cue { bottom: 32px; }
+
+  /* ---------- Stacked split sections ---------- */
+  .au-page .au-split { gap: clamp(36px, 6vw, 56px); }
+
+  /* Text stays readable if a parallax image drifts toward it */
+  .au-page .au-copy { position: relative; z-index: 3; }
+
+  .au-page .au-stage {
+    width: 100%;
+    max-width: 600px;
+    margin-inline: auto;
+    margin-top: clamp(16px, 4vw, 40px);  /* room for upward parallax drift */
+    margin-bottom: 34px;                 /* room for the figure captions */
+  }
+
+  /* ---------- Values: remove desktop stagger, tidy spacing ---------- */
+  .au-page .au-value::before { transition-delay: 0s; }
+}
+
+
+/* =====================================================================
+   576px – 1023px — values become tidy horizontal rows
+   (index + icon on the left, title + text on the right)
+   ===================================================================== */
+@media (min-width: 576px) and (max-width: 1023px) {
+
+  .au-page .au-value {
+    display: grid;
+    grid-template-columns: minmax(96px, 150px) 1fr;
+    column-gap: clamp(24px, 5vw, 48px);
+    align-items: start;
+  }
+  .au-page .au-value__top {
+    grid-row: 1 / span 2;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 22px;
+    margin-bottom: 0;
+  }
+  .au-page .au-value__title { grid-column: 2; grid-row: 1; }
+  .au-page .au-value__text  { grid-column: 2; grid-row: 2; max-width: 52ch; }
+}
+
+
+/* =====================================================================
+   ≤ 767px — LARGE PHONES
+   ===================================================================== */
+@media (max-width: 767px) {
+
+  .au-page .au-section { padding-block: clamp(64px, 14vw, 84px); }
+
+  /* ---------- Hero ---------- */
+  .au-page .au-hero { min-height: 100vh; min-height: 100svh; }
+
+  .au-page .au-hero__container {
+    padding-top: var(--au-nav);
+    padding-bottom: clamp(48px, 9vh, 72px);
+    justify-content: flex-end;
+  }
+  .au-page .au-hero__title {
+    font-size: clamp(38px, min(11.5vw, 15vh), 76px);
+    line-height: 0.95;
+    margin-bottom: 22px;
+  }
+  .au-page .au-hero__desc {
+    font-size: 15px;
+    line-height: 1.65;
+    margin-bottom: 30px;
+  }
+  /* Text now spans the full width, so darken the whole image a little */
+  .au-page .au-hero__overlay {
+    background:
+      linear-gradient(180deg, rgba(23, 25, 22, 0.62) 0%, rgba(23, 25, 22, 0.3) 35%, rgba(23, 25, 22, 0.94) 100%),
+      linear-gradient(90deg, rgba(23, 25, 22, 0.6) 0%, rgba(23, 25, 22, 0.15) 85%);
+  }
+
+  /* ---------- Type ---------- */
+  .au-page .au-title {
+    font-size: clamp(32px, 9.4vw, 48px);
+    margin-bottom: 22px;
+  }
+  .au-page .au-eyebrow { margin-bottom: 20px; }
+  .au-page .au-text { line-height: 1.7; }
+
+  /* Faster staggered reveals so nothing feels slow on a small screen */
+  .au-page [data-reveal] { transition-delay: calc(var(--d, 0s) * 0.6); }
+
+  /* ---------- Collage ---------- */
+  .au-page .au-stage { max-width: 520px; }
+  .au-page .au-stage--who .au-float--inset .au-clip,
+  .au-page .au-stage--story .au-float--inset .au-clip,
+  .au-page .au-stage--team .au-float--inset .au-clip { border-width: 7px; }
+
+  /* ---------- Values ---------- */
+  .au-page .au-value__icon { width: 40px; height: 40px; }
+  .au-page .au-drives__head { margin-bottom: 40px; }
+
+  /* ---------- Build Inquiry (shared section, see bottom block) ---------- */
+}
+
+
+/* =====================================================================
+   ≤ 575px — PHONES
+   ===================================================================== */
+@media (max-width: 575px) {
+
+  .au-page .au-eyebrow {
+    gap: 10px;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+  }
+  .au-page .au-eyebrow::before { width: 24px; }
+
+  .au-page .au-hero__actions { gap: 12px; }
+  .au-page .au-btn { min-height: 52px; padding: 0 22px; letter-spacing: 0.16em; }
+
+  .au-page .au-stage { margin-bottom: 30px; }
+  .au-page .au-stage--who .au-float--inset .au-clip,
+  .au-page .au-stage--story .au-float--inset .au-clip,
+  .au-page .au-stage--team .au-float--inset .au-clip { border-width: 5px; }
+  .au-page .au-cap { font-size: 9.5px; letter-spacing: 0.18em; bottom: -22px; }
+
+  /* Values: single clean column */
+  .au-page .au-value,
+  .au-page .au-value:first-child,
+  .au-page .au-value:last-child { padding-block: 32px; }
+  .au-page .au-value__top { margin-bottom: 22px; }
+  .au-page .au-value__text { max-width: none; }
+}
+
+
+/* =====================================================================
+   ≤ 380px — SMALL PHONES (iPhone SE, Galaxy S-mini, etc.)
+   ===================================================================== */
+@media (max-width: 380px) {
+  .au-page .au-hero__title { font-size: clamp(34px, 11vw, 44px); }
+  .au-page .au-eyebrow { letter-spacing: 0.16em; }
+  .au-page .au-btn { padding: 0 16px; font-size: 11px; }
+  .au-page .au-text { font-size: 14.5px; }
+  .au-page .au-value__title { font-size: 28px; }
+}
+
+
+/* =====================================================================
+   LANDSCAPE PHONES / SHORT SCREENS
+   ===================================================================== */
+@media (max-height: 520px) and (orientation: landscape) {
+  .au-page .au-hero { min-height: 100vh; min-height: max(420px, 100svh); }
+  .au-page .au-hero__container { padding-top: calc(var(--au-nav) * 0.85); padding-bottom: 36px; }
+  .au-page .au-hero__title { font-size: clamp(34px, min(8vw, 15vh), 64px); margin-bottom: 14px; }
+  .au-page .au-hero__desc { margin-bottom: 20px; }
+  .au-page .au-scroll-cue { display: none; }
+}
+
+
+/* =====================================================================
+   TOUCH DEVICES — no "stuck" hover states after a tap
+   ===================================================================== */
+@media (hover: none) {
+  .au-page .au-value:hover .au-value__icon { transform: none; }
+  .au-page .au-link:hover::after { transform: none; }
+}
+
+
+/* =====================================================================
+   SHARED SECTION: BUILD INQUIRY (lives outside .au-page, from main.css)
+   Move this block into your shared responsive.css if the same section
+   appears on other pages — it is not specific to About Us.
+   ===================================================================== */
+@media (max-width: 1023px) {
+  .build-inquiry { padding-block: 100px; }
+
+  .build-inquiry__layout {
+    grid-template-columns: 1fr;
+    gap: 48px;
+  }
+  .build-inquiry__content { max-width: 640px; }
+  .build-inquiry__title { max-width: none; }
+  .build-inquiry__form { width: 100%; max-width: 640px; }
+}
+
+@media (max-width: 767px) {
+  .build-inquiry { padding-block: 80px; }
+  .build-inquiry__layout { gap: 40px; }
+
+  .build-inquiry__title { font-size: clamp(34px, 10vw, 48px); }
+  .build-inquiry__description { font-size: 14.5px; }
+  .build-inquiry__details span { font-size: 11px; }
+
+  /* 16px stops iOS Safari from zooming the page when a field is focused */
+  .build-inquiry__field input,
+  .build-inquiry__field select,
+  .build-inquiry__field textarea { font-size: 16px; }
+
+  .build-inquiry__field label { font-size: 10px; }
+  .build-inquiry__form-heading { flex-wrap: wrap; font-size: 10px; }
+  .build-inquiry__submit { font-size: 11px; padding: 18px; }
+  .build-inquiry__note { font-size: 12px; }
+}
+
+@media (max-width: 575px) {
+  .build-inquiry__form { padding: 24px 20px; }
+}

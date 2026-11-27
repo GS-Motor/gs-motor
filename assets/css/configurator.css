@@ -1,0 +1,480 @@
+/* =========================================
+   GS MOTORS — WILLYS CONFIGURATOR
+   Save as assets/css/configurator.css
+========================================= */
+
+.cfg {
+  --cfg-bronze: var(--color-bronze, #b07d46);
+  --cfg-cream: var(--color-cream, #e9dfc9);
+  --cfg-bg: var(--color-charcoal, #171916);
+  --cfg-line: rgb(233 223 201 / 18%);
+  --cfg-sticky-top: 90px;            /* distance kept below your fixed header */
+
+  position: relative;
+  padding-block: 110px;
+  background: var(--cfg-bg);
+  color: var(--cfg-cream);
+}
+
+.cfg__header { max-width: 720px; margin-bottom: 48px; }
+.cfg__header .section-eyebrow { margin-bottom: 22px; }
+.cfg__header .section-title span { color: var(--cfg-bronze); }
+
+.cfg__intro {
+  max-width: 520px;
+  margin: 20px 0 0;
+  color: rgb(233 223 201 / 65%);
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+/* ----- Layout ----- */
+
+.cfg__layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+  gap: clamp(30px, 4vw, 64px);
+  align-items: start;
+}
+
+.cfg__preview {
+  position: sticky;
+  top: var(--cfg-sticky-top);
+}
+
+/* ----- Preview stage ----- */
+
+.cfg__stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: var(--cfg-ratio, 1.7073);   /* your canvas is 1120 x 656; JS also reads it from the first image */
+  overflow: hidden;
+  isolation: isolate;
+  background: radial-gradient(ellipse at 50% 58%, #2b2e27 0%, #181a16 62%, #101110 100%);
+  border: 1px solid rgb(233 223 201 / 12%);
+}
+
+/* soft ground shadow under the Jeep */
+.cfg__stage::before {
+  content: "";
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  bottom: 5%;
+  height: 11%;
+  background: radial-gradient(ellipse at center, rgb(0 0 0 / 55%) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.cfg__bodies,
+.cfg__layers { position: absolute; inset: 0; }
+.cfg__bodies { z-index: 0; }   /* own stacking context: body images always stay under the layers */
+.cfg__layers { z-index: 1; }
+
+.cfg__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  opacity: 0;
+  transition: opacity 320ms ease;
+  pointer-events: none;
+  user-select: none;
+}
+
+.cfg__img.is-on { opacity: 1; }
+
+/* soft vignette so the picture blends into the page (cheap overlay, no mask) */
+.cfg__stage::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: radial-gradient(ellipse at center, transparent 62%, rgb(16 17 16 / 70%) 100%);
+}
+
+.cfg__loader {
+  position: absolute;
+  left: 50%;
+  bottom: 10px;
+  z-index: 3;
+  transform: translateX(-50%);
+  color: var(--color-olive, #8a8f6a);
+  font-size: 10px;
+  letter-spacing: 2px;
+  transition: opacity 400ms ease;
+}
+
+.cfg__loader.is-done { opacity: 0; }
+
+/* ----- Summary + presets ----- */
+
+.cfg__bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+  margin-top: 16px;
+}
+
+.cfg__summary {
+  flex: 1 1 260px;
+  margin: 0;
+  color: rgb(233 223 201 / 65%);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.cfg__presets { display: flex; gap: 10px; }
+
+.cfg__preset {
+  padding: 10px 0 8px;
+  background: none;
+  border: 0;
+  border-bottom: 1px solid var(--cfg-bronze);
+  color: var(--cfg-cream);
+  font: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  cursor: pointer;
+  transition: color 250ms ease;
+}
+
+.cfg__preset + .cfg__preset { margin-left: 14px; }
+.cfg__preset:hover { color: var(--cfg-bronze); }
+
+/* ----- Option groups ----- */
+
+.cfg__group + .cfg__group {
+  margin-top: 26px;
+  padding-top: 22px;
+  border-top: 1px solid rgb(233 223 201 / 14%);
+}
+
+.cfg__group-title {
+  margin: 0 0 12px;
+  font-family: var(--font-heading, inherit);
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+.cfg__options { display: flex; flex-wrap: wrap; gap: 8px; }
+
+.cfg__opt {
+  min-height: 44px;
+  padding: 10px 16px;
+  background: transparent;
+  border: 1px solid var(--cfg-line);
+  color: var(--cfg-cream);
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+  transition: border-color 250ms ease, color 250ms ease, background-color 250ms ease;
+}
+
+.cfg__opt:hover { border-color: var(--cfg-bronze); }
+
+.cfg__opt.is-active {
+  border-color: var(--cfg-bronze);
+  background: rgb(176 125 70 / 16%);
+  color: var(--cfg-bronze);
+}
+
+.cfg__opt:focus-visible,
+.cfg__preset:focus-visible,
+.cfg__send:focus-visible {
+  outline: 2px solid var(--cfg-bronze);
+  outline-offset: 3px;
+}
+
+/* ----- Send ----- */
+
+.cfg__send {
+  display: inline-flex;
+  align-items: center;
+  gap: 18px;
+  margin-top: 36px;
+  padding: 16px 26px;
+  background: var(--cfg-bronze);
+  color: #171916;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: background-color 250ms ease, transform 250ms ease;
+}
+
+.cfg__send:hover { background: #c58f55; color: #171916; }
+
+/* ----- Phones: preview stays pinned while options scroll under it ----- */
+
+@media (max-width: 900px) {
+  .cfg { --cfg-sticky-top: 64px; padding-block: 80px; }
+
+  /* block layout so the sticky preview stays pinned across the whole options list */
+  .cfg__layout { display: block; }
+
+  .cfg__preview {
+    z-index: 5;
+    padding-block: 8px 12px;
+    background: var(--cfg-bg);
+    box-shadow: 0 14px 14px -14px rgb(0 0 0 / 70%);
+  }
+
+  .cfg__stage {
+    width: min(100%, calc(36svh * var(--cfg-ratio, 1.7073)));
+    margin-inline: auto;
+  }
+
+  .cfg__summary { display: none; }
+  .cfg__bar { justify-content: center; margin-top: 10px; }
+  .cfg__side { margin-top: 24px; }
+  .cfg__send { width: 100%; justify-content: center; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cfg__img,
+  .cfg__opt,
+  .cfg__preset,
+  .cfg__send,
+  .cfg__loader { transition: none; }
+}
+
+
+
+
+
+
+/* =========================================
+   GS MOTORS — BUILD YOUR OWN HERO
+   REFINED DESKTOP POSITIONING
+========================================= */
+
+.services-hero {
+  position: relative;
+  isolation: isolate;
+  height: 100vh;
+  height: 100svh;
+  min-height: 700px;
+  overflow: hidden;
+  background: var(--color-charcoal);
+}
+
+/* ----- VIDEO BACKGROUND ----- */
+
+.services-hero__video-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.services-hero__video {
+  display: block;
+  position: absolute;
+
+  /* Shift Jeep towards the right */
+  width: 110%;
+  height: 110%;
+  left: 10%;
+  top: -5%;
+
+  object-fit: cover;
+  object-position: center center;
+}
+
+/* ----- CINEMATIC OVERLAY ----- */
+
+.services-hero__overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+
+  background:
+    linear-gradient(
+      90deg,
+      rgb(23 25 22 / 97%) 0%,
+      rgb(23 25 22 / 88%) 28%,
+      rgb(23 25 22 / 48%) 52%,
+      rgb(23 25 22 / 10%) 78%,
+      rgb(23 25 22 / 8%) 100%
+    ),
+    linear-gradient(
+      0deg,
+      rgb(23 25 22 / 75%) 0%,
+      transparent 35%,
+      rgb(23 25 22 / 15%) 100%
+    );
+}
+
+/* ----- WATERMARK COVER ----- */
+
+.services-hero::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 145px;
+  height: 140px;
+  z-index: 2;
+  pointer-events: none;
+
+  background: radial-gradient(
+    ellipse at bottom right,
+    #171916 0%,
+    rgb(23 25 22 / 95%) 35%,
+    rgb(23 25 22 / 65%) 65%,
+    transparent 100%
+  );
+}
+
+/* ----- CONTENT POSITION ----- */
+
+.services-hero .hero__container {
+  position: relative;
+  z-index: 3;
+  justify-content: center;
+}
+
+.services-hero .hero__content {
+  width: 56%;
+  max-width: 850px;
+  padding-bottom: 35px;
+}
+
+/* ----- HEADING ----- */
+
+.services-hero .hero__title {
+  font-size: clamp(60px, 6.3vw, 104px);
+  line-height: 0.95;
+  letter-spacing: -0.035em;
+  white-space: nowrap;
+}
+
+.services-hero .hero__title span {
+  display: block;
+  color: var(--color-bronze);
+}
+
+/* ----- DESCRIPTION ----- */
+
+.services-hero .hero__description {
+  max-width: 440px;
+  margin-top: 26px;
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+/* ----- BUTTONS ----- */
+
+.services-hero .hero__actions {
+  margin-top: 32px;
+}
+
+/* ----- BOTTOM INFORMATION ----- */
+
+.services-hero .hero__bottom {
+  bottom: 30px;
+}
+
+
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 1024px) {
+
+  .services-hero__video {
+    width: 112%;
+    height: 105%;
+    left: 5%;
+    top: -2.5%;
+  }
+
+  .services-hero .hero__content {
+    width: 60%;
+  }
+
+  .services-hero .hero__title {
+    font-size: clamp(54px, 7vw, 78px);
+  }
+
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 767px) {
+
+  .services-hero {
+    min-height: 720px;
+    height: 90svh;
+  }
+
+  .services-hero__video {
+    width: 120%;
+    height: 100%;
+    left: 0;
+    top: 0;
+    object-position: 65% center;
+  }
+
+  .services-hero__overlay {
+    background:
+      linear-gradient(
+        90deg,
+        rgb(23 25 22 / 90%) 0%,
+        rgb(23 25 22 / 65%) 65%,
+        rgb(23 25 22 / 40%) 100%
+      ),
+      linear-gradient(
+        0deg,
+        rgb(23 25 22 / 85%) 0%,
+        transparent 55%,
+        rgb(23 25 22 / 25%) 100%
+      );
+  }
+
+  .services-hero .hero__content {
+    width: 100%;
+    max-width: 560px;
+    padding-bottom: 25px;
+  }
+
+  .services-hero .hero__title {
+    font-size: clamp(48px, 10vw, 70px);
+    white-space: normal;
+  }
+
+  .services-hero::after {
+    width: 90px;
+    height: 90px;
+  }
+
+}
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media (max-width: 480px) {
+
+  .services-hero {
+    min-height: 680px;
+  }
+
+  .services-hero .hero__title {
+    font-size: clamp(44px, 11vw, 60px);
+  }
+
+}

@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Build Your Own | GS Motors</title>
+    <meta name="description" content="GS Motors builds custom Jeeps: off-road, overland, performance and full custom builds. Explore our featured builds and design your own Jeep.">
+    <link rel="canonical" href="https://gs-motor-works.netlify.app/configuration-page">
+    <meta name="robots" content="index, follow">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+
+    <meta property="og:title" content="Build Your Own | GS Motors">
+    <meta property="og:description" content="Custom off-road and classic Jeep builds.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://gs-motor-works.netlify.app/configuration-page">
+    <meta property="og:image" content="https://gs-motor-works.netlify.app/assets/images/og-image.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+
+
+    <!-- favicon -->
+    <link rel="icon" type="image/png" href="assets/images/favicon/favicon-32x32.png" sizes="32x32" />
+    <link rel="icon" type="image/png" href="assets/images/favicon/favicon-16x16.png" sizes="16x16" />
+    <!-- link -->
+    <link rel="stylesheet" href="assets/css/bootstrap.min.css">
+    <link rel='stylesheet' href='assets/css/font-awesome.css'>
+    <link rel='stylesheet' href='assets/css/aos.css'>
+    <link rel='stylesheet' href='assets/css/slick.css'>
+    <link rel="stylesheet" href="assets/css/fonts.css">
+    <link rel="stylesheet" href="assets/css/main.css">
+    <link rel="stylesheet" href="assets/css/services.css">
+    <link rel="stylesheet" href="assets/css/configurator.css">
+    <link rel="stylesheet" href="assets/css/responsive.css">
+    <link rel="stylesheet" href="assets/css/services-page-responsive.css">
+</head>
+<body>
+
+
+    <header class="site-header">
+      <nav class="navbar container" aria-label="Main navigation">
+
+        <!-- Logo -->
+        <a href="index.html" class="navbar__logo" aria-label="GS Motors home">
+          <img
+            src="assets/images/logo-img.avif"
+            alt="GS Motors logo"
+          >
+        </a>
+
+        <!-- Desktop Navigation -->
+        <ul class="navbar__links" id="nav-links">
+          <li><a href="index.html" class="nav__link">Home</a></li>
+          <li><a href="our-builds-page.html" class="nav__link">Our Builds</a></li>
+          <li><a href="configuration-page.html" class="nav__link active">Builds Your Own</a></li>
+          <li><a href="services.html" class="nav__link">Services</a></li>
+          <li><a href="about-us.html" class="nav__link">About Us</a></li>
+        </ul>
+
+        <!-- Desktop Contact Button -->
+        <a href="contact.html" class="navbar__contact btn-arrow">
+          Get in Touch
+          <span aria-hidden="true">↗</span>
+        </a>
+
+        <!-- Mobile Hamburger -->
+        <button
+          class="navbar__toggle"
+          id="nav-toggle"
+          type="button"
+          aria-label="Open navigation"
+          aria-controls="mobile-drawer"
+          aria-expanded="false"
+        >
+          <span></span>
+          <span></span>
+        </button>
+
+      </nav>
+    </header>
+
+    <!-- Overlay -->
+    <div class="drawer-overlay" id="drawer-overlay"></div>
+
+    <!-- Mobile Drawer -->
+    <aside
+      class="mobile-drawer"
+      id="mobile-drawer"
+      aria-label="Mobile navigation"
+      aria-hidden="true"
+      inert
+    >
+      <div class="mobile-drawer__header">
+        <span class="mobile-drawer__title">MENU</span>
+
+        <button
+          class="mobile-drawer__close"
+          id="nav-close"
+          type="button"
+          aria-label="Close navigation"
+        >
+          &times;
+        </button>
+      </div>
+
+      <ul class="mobile-drawer__links">
+        <li><a href="index.html">Home <span>01</span></a></li>
+        <li><a href="our-builds-page.html">Our Builds <span>02</span></a></li>
+        <li><a href="configuration-page.html">Build Your Own <span>03</span></a></li>
+        <li><a href="services.html">Services <span>04</span></a></li>
+        <li><a href="about-us.html">About Us <span>05</span></a></li>
+      </ul>
+
+      <a href="contact.html" class="mobile-drawer__contact btn-arrow">
+        Get in Touch <span aria-hidden="true">↗</span>
+      </a>
+
+      <p class="mobile-drawer__footer">BUILT FOR THE UNFORGIVING.</p>
+    </aside>
+
+
+    
+    <!-- BUILD YOUR OWN JEEP — HERO SECTION -->
+    <section class="hero services-hero">
+    
+      <!-- Cinematic background video -->
+      <div class="services-hero__video-layer">
+        <video
+          class="hero__video services-hero__video"
+          autoplay
+          muted
+          loop
+          playsinline
+          preload="metadata"
+          poster="assets/images/jeep-smoke-poster.webp"
+          aria-hidden="true"
+        >
+          <source
+            src="assets/videos/jeep-smoke-hero.webm"
+            type="video/webm"
+          >
+          <source
+            src="assets/videos/jeep-smoke-hero.mp4"
+            type="video/mp4"
+          >
+        </video>
+      </div>
+    
+      <!-- Dark overlay -->
+      <div class="hero__overlay services-hero__overlay"></div>
+    
+      <div class="hero__container">
+      
+        <div class="hero__content">
+        
+          <span class="hero__eyebrow">
+            <span class="hero__line"></span>
+            GS MOTORS — BUILD YOUR OWN
+          </span>
+        
+          <h1 class="hero__title">
+            YOUR JEEP.
+            <span>YOUR VISION.</span>
+            YOUR BUILD.
+          </h1>
+        
+          <p class="hero__description">
+            Choose your Jeep, customise every detail and create
+            something truly your own. From wheels and tyres to
+            headlights, tops and accessories, every detail is yours
+            to define.
+          </p>
+        
+          <div class="hero__actions">
+          
+            <a href="#configurator" class="hero__button">
+              START BUILDING
+              <span>↗</span>
+            </a>
+          
+            <a href="#configurator" class="hero__secondary">
+              EXPLORE OPTIONS
+              <span>↓</span>
+            </a>
+          
+          </div>
+        
+        </div>
+      
+        <div class="hero__bottom">
+        
+          <span class="hero__location">
+            CHOOSE. CUSTOMISE. CREATE.
+          </span>
+        
+          <a href="#configurator" class="hero__scroll">
+            SCROLL TO BUILD
+            <span aria-hidden="true">↓</span>
+          </a>
+        
+        </div>
+      
+      </div>
+    
+    </section>
+
+
+    <section class="cfg" id="configurator" aria-labelledby="cfg-title">
+      <div class="section-container">
+
+        <div class="cfg__header">
+          <span class="section-eyebrow">DESIGN YOUR WILLYS</span>
+          <h2 class="section-title" id="cfg-title">BUILD YOUR <span>WILLYS.</span></h2>
+          <p class="cfg__intro">
+            Choose the top, doors, tyres, lights and extras and see the result straight away.
+            Engine and drivetrain changes we can talk through on a call.
+          </p>
+        </div>
+
+        <div class="cfg__layout">
+
+          <!-- Preview -->
+          <div class="cfg__preview">
+            <div class="cfg__stage" id="cfg-stage" role="img" aria-label="Preview of your custom Willys build">
+              <div class="cfg__bodies"></div>
+              <div class="cfg__layers"></div>
+              <div class="cfg__loader" aria-hidden="true">LOADING 0%</div>
+            </div>
+
+            <div class="cfg__bar">
+              <p class="cfg__summary" id="cfg-summary" aria-live="polite"></p>
+              <div class="cfg__presets">
+                <button type="button" class="cfg__preset" data-preset="stock">Reset to stock</button>
+                <button type="button" class="cfg__preset" data-preset="loaded">Fully loaded</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Options (built by configurator.js) -->
+          <div class="cfg__side">
+            <div class="cfg__panel" id="cfg-panel"></div>
+            <a href="contact.html" class="cfg__send" id="cfg-send">Send this build <span aria-hidden="true">↗</span></a>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+
+
+    <!-- BUILD INQUIRY -->
+    <section class="build-inquiry" id="build-inquiry">
+      <div class="section-container">
+      
+        <div class="build-inquiry__layout">
+        
+          <div class="build-inquiry__content">
+            <span class="section-eyebrow">YOUR VISION. OUR CRAFT.</span>
+          
+            <h2 class="section-title build-inquiry__title">
+              YOUR NEXT
+              <span>LEGEND STARTS HERE.</span>
+            </h2>
+          
+            <p class="build-inquiry__description">
+              Whether you're restoring a classic, creating a custom
+              machine or looking for expert Jeep care, tell us what
+              you have in mind.
+            </p>
+          
+            <div class="build-inquiry__details">
+              <span>01 — SHARE YOUR VISION</span>
+              <span>02 — DISCUSS THE BUILD</span>
+              <span>03 — MAKE IT REAL</span>
+            </div>
+          </div>
+        
+          <form class="build-inquiry__form" action="contact.html" method="GET">
+          
+            <div class="build-inquiry__form-heading">
+              <span>LET'S TALK MACHINES</span>
+              <span>GET IN TOUCH ↗</span>
+            </div>
+          
+            <div class="build-inquiry__field">
+              <label for="inquiry-name">YOUR NAME</label>
+              <input
+                id="inquiry-name"
+                name="name"
+                type="text"
+                placeholder="Enter your name"
+                autocomplete="name"
+                required
+              >
+            </div>
+          
+            <div class="build-inquiry__field">
+              <label for="inquiry-email">EMAIL ADDRESS</label>
+              <input
+                id="inquiry-email"
+                name="email"
+                type="email"
+                placeholder="you@example.com"
+                autocomplete="email"
+                required
+              >
+            </div>
+          
+            <div class="build-inquiry__field">
+              <label for="inquiry-service">WHAT DO YOU HAVE IN MIND?</label>
+              <select id="inquiry-service" name="service" required>
+                <option value="" disabled selected>Select a service</option>
+                <option value="restoration">Classic Jeep Restoration</option>
+                <option value="custom-build">Custom Jeep Build</option>
+                <option value="sales">Jeep Sales</option>
+                <option value="service">Repairs & Service</option>
+              </select>
+            </div>
+          
+            <div class="build-inquiry__field">
+              <label for="inquiry-message">TELL US A LITTLE MORE</label>
+              <textarea
+                id="inquiry-message"
+                name="message"
+                rows="3"
+                placeholder="Describe your idea or requirements..."
+              ></textarea>
+            </div>
+          
+            <button type="submit" class="build-inquiry__submit">
+              CONTINUE YOUR INQUIRY
+              <span aria-hidden="true">↗</span>
+            </button>
+          
+            <p class="build-inquiry__note">
+              Every great build starts with a conversation.
+            </p>
+          
+          </form>
+        
+        </div>
+      </div>
+    </section>
+
+
+    <!-- GS MOTORS FOOTER -->
+    <footer class="site-footer" id="site-footer">
+    
+      <div class="site-footer__top section-container">
+      
+        <div class="site-footer__brand">
+          <a href="index.html" aria-label="GS Motors home">
+            <img src="assets/images/logo-img.avif" alt="GS Motors">
+          </a>
+        
+          <p>
+            Custom builds. Real adventures.<br>
+            At GS Motors, we create off-road vehicles
+            engineered for the wild and built to take you further.
+          </p>
+        
+          <span class="site-footer__tagline">
+            <i></i> BUILT FOR THE UNFORGIVING.
+          </span>
+        </div>
+      
+        <div class="site-footer__column">
+          <h3>QUICK LINKS</h3>
+          <a href="index.html">Home</a>
+          <a href="our-builds-page.html">Our Builds</a>
+          <a href="configuration-page.html">Build Your Own</a>
+          <a href="services.html">Services</a>
+          <a href="about-us.html">About Us</a>
+          <a href="contact.html">Build Inquiry</a>
+        </div>
+      
+        <div class="site-footer__column site-footer__contact">
+          <h3>CONTACT</h3>
+          <a href="javascript:void(0);">Get in touch with us <span>↗</span></a>
+          <a href="mailto:info@gsmotors.com">Email us <span>↗</span></a>
+        </div>
+      
+        <div class="site-footer__column site-footer__social">
+          <h3>STAY CONNECTED</h3>
+          <p>Follow our journey and discover our latest builds.</p>
+        
+          <div class="site-footer__social-links">
+            <!-- Replace # with your actual social profile URLs -->
+            <a href="#" aria-label="Instagram">IG</a>
+            <a href="#" aria-label="Facebook">FB</a>
+            <a href="#" aria-label="YouTube">YT</a>
+          </div>
+        </div>
+      
+      </div>
+    
+      <div class="site-footer__legal section-container">
+        <span>© <span id="footer-year">2026</span> GS Motors. All rights reserved.</span>
+      
+        <div>
+          <a href="javascript:void(0);">Privacy Policy</a>
+          <span class="site-footer__separator">/</span>
+          <a href="javascript:void(0);">Terms of Service</a>
+        </div>
+      </div>
+    
+      <!-- Cinematic landscape and single looping Jeep -->
+      <div class="site-footer__scene" aria-label="A Jeep travelling across a mountain landscape">
+        <div class="site-footer__landscape"></div>
+        <div class="site-footer__ground">
+            <img
+            class="site-footer__rocky-ground"
+            src="assets/images/footer-ground.avif"
+            alt=""
+            aria-hidden="true"
+          >
+        </div>
+      
+        <div class="site-footer__jeep-track" aria-hidden="true">
+          <div class="site-footer__jeep-rig">
+          
+            <!-- Dust (rendered behind the Jeep) -->
+            <div class="site-footer__dust site-footer__dust--rear">
+              <i></i><i></i><i></i><i></i><i></i><i></i>
+            </div>
+            <div class="site-footer__dust site-footer__dust--front">
+              <i></i><i></i><i></i><i></i>
+            </div>
+          
+            <div class="site-footer__jeep-body">
+              <img class="site-footer__jeep" src="assets/images/footer-jeep.avif" alt="">
+            </div>
+          
+          </div>
+        </div>
+      
+        <div class="site-footer__scene-fade"></div>
+      </div>
+    
+    </footer>
+
+
+
+    
+
+    <!-- partial -->
+    <script src="assets/js/jquery.js"></script>
+    <script src="assets/js/bootstrap.min.js"></script>
+    <script src="assets/js/equalheight.js"></script>
+    <script src='assets/js/aos.js'></script>
+    <script src='assets/js/slick.js'></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src='https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/MotionPathPlugin.min.js'></script>
+    <script src='https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/DrawSVGPlugin.min.js'></script>
+    <!--CARD STICKY JS -->
+    <script src='assets/js/aat.min.js'></script>
+    <script src="assets/js/script.js"></script>
+    <script src="assets/js/services.js"></script>
+    <script src="assets/js/configurator.js"></script>
+
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "GS Motors",
+      "url": "https://gs-motor-works.netlify.app/configuration-page",
+      "logo": "https://gs-motor-works.netlify.app/assets/images/logo.png",
+      "description": "Custom Jeep builds and off-road modifications."
+    }
+    </script>
+
+</body>
+</html>

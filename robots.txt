@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://gs-motor-works.netlify.app/sitemap.xml

@@ -1,0 +1,539 @@
+/* =========================================================
+   GS MOTORS — OUR BUILDS PAGE · RESPONSIVE
+   Link this file LAST in <head> (after our-builds-gallery.css).
+   Shared parts (navbar, drawer, inquiry form, footer) are already
+   handled by responsive.css; this file only covers what is unique
+   to this page:  hero · gallery · details popup · build categories.
+   Breakpoints: 1199 / 991 / 767 / 575 + short landscape screens.
+========================================================= */
+
+
+/* =========================================================
+   1. HERO — pinned frame sequence
+========================================================= */
+
+/* The hero is pinned for the unveil, so it must be exactly one screen tall
+   (the base min-height of 650px would push its bottom text off-screen on
+   small or landscape devices). svh = stable height on phones whose
+   address bar slides in and out. */
+@media (max-width: 991px), (max-height: 650px) {
+  .hero {
+    display: block;
+    height: 100vh;
+    height: 100svh;
+    min-height: 0;
+    padding-top: 0;
+  }
+}
+
+/* ---------- Tablets ---------- */
+@media (max-width: 991px) {
+  .hero {
+    --hero-ui-left: var(--page-padding);
+    --hero-ui-top: 108px;
+    --hero-ui-bottom: 32px;
+  }
+
+  .hero-ui .hero__title {
+    font-size: clamp(1.9rem, 4.6vw, 2.8rem);
+  }
+
+  .hero-ui__bottom {
+    width: min(340px, 42vw);
+  }
+}
+
+/* ---------- Portrait tablets (769px+ wide, taller than wide) ----------
+   The jeep fills the middle of the screen, so text goes to the top and
+   bottom bands, like on phones. */
+@media (min-width: 769px) and (max-aspect-ratio: 1/1) {
+  .hero {
+    --hero-ui-top: 112px;
+    --hero-ui-bottom: 40px;
+  }
+
+  .hero-ui__top {
+    max-width: calc(100% - var(--page-padding) * 2);
+  }
+
+  .hero-ui .hero__title {
+    font-size: clamp(2.2rem, 6vw, 3.2rem);
+  }
+
+  .hero-ui__bottom {
+    width: min(520px, calc(100% - var(--page-padding) * 2));
+  }
+
+  .hero-ui .hero__actions {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px 24px;
+  }
+
+  .hero-ui .hero__location {
+    display: none;
+  }
+}
+
+/* ---------- Phones ---------- */
+@media (max-width: 768px) {
+  .hero {
+    --hero-ui-top: 96px;
+    --hero-ui-bottom: 26px;
+  }
+
+  .hero-ui .hero__eyebrow {
+    font-size: 10px;
+    letter-spacing: 0.14em;
+  }
+
+  .hero-ui .hero__title {
+    margin-top: 14px;
+  }
+}
+
+/* ---------- Short landscape screens (phones turned sideways) ---------- */
+@media (max-height: 520px) and (orientation: landscape) {
+  .hero {
+    --hero-ui-top: 84px;
+    --hero-ui-bottom: 14px;
+  }
+
+  .hero-ui__top {
+    max-width: 48vw;
+  }
+
+  .hero-ui .hero__title {
+    margin-top: 10px;
+    font-size: clamp(1.4rem, 6vh, 2rem);
+  }
+
+  .hero-ui__bottom {
+    width: min(300px, 40vw);
+    gap: 10px;
+  }
+
+  .hero-ui .hero__description {
+    font-size: 12px;
+    line-height: 1.6;
+  }
+
+  .hero-ui .hero__actions {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 20px;
+  }
+
+  .hero-ui .hero__location {
+    display: none;
+  }
+}
+
+
+/* =========================================================
+   2. BUILDS GALLERY
+========================================================= */
+
+@media (max-width: 1199px) {
+  .our-builds {
+    padding: 100px 0;
+  }
+
+  .our-builds__header {
+    gap: 48px;
+  }
+
+  .our-builds__grid {
+    gap: 20px;
+  }
+
+  .build-card__media {
+    height: 270px;
+  }
+}
+
+/* Tablets: still 3 columns (so the Load More rows stay even), just tighter */
+@media (max-width: 991px) {
+  .our-builds {
+    padding: 90px 0;
+  }
+
+  .our-builds__header {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    margin-bottom: 36px;
+  }
+
+  .our-builds__intro {
+    max-width: 520px;
+    margin: 0;
+    justify-self: start;
+  }
+
+  .our-builds__grid {
+    gap: 16px;
+  }
+
+  .build-card__media {
+    height: 230px;
+  }
+
+  .build-card__status {
+    top: 12px;
+    left: 12px;
+    padding: 6px 8px;
+    font-size: 8px;
+  }
+
+  .build-card__open {
+    right: 12px;
+    bottom: 12px;
+    width: 34px;
+    height: 34px;
+    font-size: 16px;
+  }
+
+  .build-card__info {
+    min-height: 70px;
+    gap: 10px;
+    padding: 14px;
+  }
+
+  .build-card__name {
+    font-size: 22px;
+  }
+
+  .build-card__model {
+    font-size: 8px;
+  }
+}
+
+/* Phones: one column */
+@media (max-width: 767px) {
+  .our-builds {
+    padding: 80px 0;
+  }
+
+  .our-builds__grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .build-card__media {
+    height: clamp(230px, 56vw, 340px);
+  }
+
+  .build-card__status {
+    top: 16px;
+    left: 16px;
+    padding: 7px 9px;
+    font-size: 9px;
+  }
+
+  .build-card__open {
+    right: 16px;
+    bottom: 15px;
+    width: 38px;
+    height: 38px;
+    font-size: 18px;
+  }
+
+  .build-card__info {
+    min-height: 76px;
+    gap: 16px;
+    padding: 16px 18px;
+  }
+
+  .build-card__name {
+    font-size: 25px;
+  }
+
+  .build-card__model {
+    font-size: 9px;
+  }
+
+  .our-builds__load-wrap {
+    padding-top: 30px;
+  }
+
+  .our-builds__load {
+    width: 100%;
+    max-width: 340px;
+  }
+}
+
+
+/* =========================================================
+   3. BUILD DETAILS POPUP
+   Tablet / phone: image on top (stays put), text scrolls underneath,
+   close button always visible.
+========================================================= */
+
+@media (max-width: 991px) {
+  .build-modal {
+    padding: 20px;
+  }
+
+  .build-modal__dialog {
+    display: flex;
+    flex-direction: column;
+    width: min(680px, 100%);
+    max-height: calc(100vh - 40px);
+    max-height: calc(100dvh - 40px);
+    overflow: hidden;
+  }
+
+  .build-modal__image-wrap {
+    flex: 0 0 auto;
+    min-height: 0;
+    height: clamp(200px, 34vh, 320px);
+  }
+
+  .build-modal__image {
+    height: 100%;
+    min-height: 0;
+  }
+
+  .build-modal__content {
+    flex: 1 1 auto;
+    min-height: 0;
+    padding: 32px 30px 28px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .build-modal__title {
+    font-size: 40px;
+  }
+}
+
+@media (max-width: 575px) {
+  .build-modal {
+    padding: 10px;
+  }
+
+  .build-modal__dialog {
+    max-height: calc(100vh - 20px);
+    max-height: calc(100dvh - 20px);
+  }
+
+  .build-modal__close {
+    top: 10px;
+    right: 10px;
+    width: 38px;
+    height: 38px;
+    font-size: 26px;
+  }
+
+  .build-modal__image-wrap {
+    height: clamp(170px, 28vh, 240px);
+  }
+
+  .build-modal__image-index {
+    left: 18px;
+    bottom: 14px;
+  }
+
+  .build-modal__content {
+    padding: 24px 20px 22px;
+  }
+
+  .build-modal__title {
+    font-size: 34px;
+  }
+
+  .build-modal__description {
+    margin: 16px 0 22px;
+  }
+
+  .build-modal__work-block {
+    margin-top: 22px;
+  }
+
+  .build-modal__cta {
+    margin-top: 26px;
+    padding: 14px 16px;
+  }
+}
+
+/* Short landscape: picture on the left, text on the right */
+@media (max-height: 520px) and (orientation: landscape) {
+  .build-modal {
+    padding: 10px;
+  }
+
+  .build-modal__dialog {
+    flex-direction: row;
+    width: min(900px, 100%);
+    max-height: calc(100vh - 20px);
+    max-height: calc(100dvh - 20px);
+  }
+
+  .build-modal__image-wrap {
+    flex: 0 0 40%;
+    height: auto;
+  }
+
+  .build-modal__image {
+    height: 100%;
+  }
+
+  .build-modal__content {
+    padding: 26px 24px 22px;
+  }
+
+  .build-modal__title {
+    font-size: 32px;
+  }
+}
+
+
+/* =========================================================
+   4. BUILD CATEGORIES (spotlight showcase)
+   The showcase keeps its 16:10 shape at every size: the HUD labels
+   point at parts of the jeep by percentage, so changing the shape
+   would make them drift off the right spot.
+========================================================= */
+
+@media (max-width: 1199px) {
+  .build-categories .bc-label {
+    font-size: 0.66rem;
+    letter-spacing: 0.14em;
+  }
+}
+
+/* Tablet + phone: heading → showcase → category list → description,
+   so tapping a category shows its effect right above the list. */
+@media (max-width: 991px) {
+  .build-categories {
+    padding: 5rem clamp(1rem, 4vw, 2.5rem);
+  }
+
+  .build-categories .bc-inner {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
+  }
+
+  .build-categories .bc-menu {
+    display: contents;
+  }
+
+  .build-categories .bc-eyebrow {
+    order: 1;
+    margin: 0;
+  }
+
+  .build-categories .bc-heading {
+    order: 2;
+    margin: 0 0 0.5rem;
+  }
+
+  .build-categories .bc-showcase {
+    order: 3;
+  }
+
+  .build-categories .bc-list {
+    order: 4;
+  }
+
+  .build-categories .bc-desc {
+    order: 5;
+    max-width: 52ch;
+    min-height: 4.2em;
+    margin: 0;
+  }
+
+  /* The menu block no longer has a box of its own (display: contents),
+     so its scroll-in animation is applied to each of its parts instead. */
+  .build-categories .bc-menu > * {
+    transition:
+      opacity 0.8s var(--bc-ease),
+      transform 0.8s var(--bc-ease);
+  }
+
+  .build-categories .bc-menu > .bc-desc {
+    transition:
+      opacity 0.25s ease,
+      transform 0.8s var(--bc-ease);
+  }
+
+  .build-categories:not(.is-visible) .bc-menu > * {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+
+  /* finger-friendly: the page can still be scrolled with a swipe over the image */
+  .build-categories .bc-showcase {
+    touch-action: pan-y;
+  }
+}
+
+@media (hover: none) {
+  .build-categories .bc-showcase {
+    touch-action: pan-y;
+  }
+}
+
+@media (max-width: 767px) {
+  .build-categories {
+    padding-block: 4.5rem;
+  }
+
+  .build-categories .bc-label {
+    font-size: 0.6rem;
+    letter-spacing: 0.1em;
+    padding: 0 0.4rem;
+  }
+
+  /* labels near the right edge wrap instead of being cut off */
+  .build-categories .bc-label:not(.is-left) {
+    white-space: normal;
+  }
+
+  .build-categories .bc-dot {
+    width: 6px;
+    height: 6px;
+  }
+}
+
+@media (max-width: 575px) {
+  .build-categories {
+    padding: 4rem 1rem;
+  }
+
+  .build-categories .bc-label {
+    font-size: 0.56rem;
+    padding: 0 0.3rem;
+  }
+
+  .build-categories .bc-heading {
+    font-size: clamp(2.2rem, 11vw, 2.8rem);
+  }
+
+  .build-categories .bc-cat {
+    padding: 0.8rem 0;
+  }
+}
+
+/* Short landscape: keep the whole showcase visible on screen */
+@media (max-height: 520px) and (orientation: landscape) and (max-width: 991px) {
+  .build-categories .bc-showcase {
+    width: min(100%, calc((100vh - 90px) * 1.6));
+    width: min(100%, calc((100svh - 90px) * 1.6));
+    margin-inline: auto;
+  }
+}
+
+
+/* =========================================================
+   5. REDUCED MOTION
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .build-categories .bc-menu > * {
+    transition: none;
+  }
+}
