@@ -1,0 +1,30 @@
+backend:
+  name: github
+  repo: GS-Motor/gs-motor
+  branch: main
+media_folder: "assets/images/builds"
+public_folder: "/assets/images/builds"
+collections:
+  - name: "site"
+    label: "Site Content"
+    files:
+      - name: "builds"
+        label: "Our Builds"
+        file: "content/builds.json"
+        fields:
+          - label: "Builds (first 9 show on the page, the rest appear after Load More)"
+            name: "builds"
+            widget: "list"
+            fields:
+              - {label: "Build name", name: "title", widget: "string"}
+              - {label: "Jeep model", name: "model", widget: "string"}
+              - label: "Status"
+                name: "status"
+                widget: "select"
+                options:
+                  - {label: "Completed", value: "completed"}
+                  - {label: "Ongoing", value: "ongoing"}
+              - {label: "Year (or write: In progress)", name: "year", widget: "string"}
+              - {label: "Description", name: "description", widget: "text"}
+              - {label: "Work done (one item per line)", name: "work", widget: "list", field: {label: "Work item", name: "item", widget: "string"}}
+              - {label: "Photo", name: "image", widget: "image"}

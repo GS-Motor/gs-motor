@@ -1,0 +1,112 @@
+{
+  "builds": [
+    {
+      "title": "The Trailblazer",
+      "model": "Jeep Wrangler JL",
+      "status": "completed",
+      "year": "2025",
+      "description": "A purposeful all-terrain build with a confident stance and practical upgrades for weekend trails.",
+      "work": ["Suspension lift", "All-terrain wheels and tyres", "Front bumper upgrade", "Auxiliary lighting"],
+      "image": "/assets/images/build-01.avif"
+    },
+    {
+      "title": "Desert Commander",
+      "model": "Jeep Gladiator",
+      "status": "ongoing",
+      "year": "In progress",
+      "description": "A desert-focused project currently in the workshop, built around capability, durability and long-distance travel.",
+      "work": ["Build planning and specification", "Wheel and tyre selection", "Suspension setup in progress", "Exterior finishing pending"],
+      "image": "/assets/images/build-02.avif"
+    },
+    {
+      "title": "Shadow Edition",
+      "model": "Jeep Wrangler JL",
+      "status": "completed",
+      "year": "2025",
+      "description": "A dark, aggressive custom build combining a strong visual identity with carefully selected off-road upgrades.",
+      "work": ["3.5-inch lift kit", "37-inch mud-terrain tyres", "Custom front bumper", "LED lighting package", "Matte-black exterior finish"],
+      "image": "/assets/images/build-03.avif"
+    },
+    {
+      "title": "Red Ridge",
+      "model": "Jeep Wrangler JK",
+      "status": "completed",
+      "year": "2024",
+      "description": "A bold trail-ready Wrangler with a distinctive red finish and a practical set of off-road essentials.",
+      "work": ["Off-road wheel and tyre package", "Recovery equipment", "Front-end protection", "Lighting upgrades"],
+      "image": "/assets/images/jeep-custom-builds.webp"
+    },
+    {
+      "title": "Overland Spec",
+      "model": "Jeep Wrangler JL",
+      "status": "ongoing",
+      "year": "In progress",
+      "description": "An overland-oriented build in progress, planned for extended trips and self-sufficient travel.",
+      "work": ["Overland build specification", "Roof-rack setup in progress", "Tyre and suspension upgrades", "Storage solutions being planned"],
+      "image": "/assets/images/jeep-restoration.webp"
+    },
+    {
+      "title": "Arctic Build",
+      "model": "Jeep Gladiator",
+      "status": "completed",
+      "year": "2024",
+      "description": "A clean, rugged build with a restrained finish and carefully balanced off-road upgrades.",
+      "work": ["Suspension refresh", "All-terrain tyre package", "Exterior protection", "Lighting upgrades"],
+      "image": "/assets/images/jeep-sales-service.webp"
+    },
+    {
+      "title": "Ironclad",
+      "model": "Jeep Wrangler JK",
+      "status": "completed",
+      "year": "2023",
+      "description": "A durable, no-nonsense Wrangler build focused on protection and trail use.",
+      "work": ["Heavy-duty bumper", "Recovery points", "Off-road tyres", "Underbody protection"],
+      "image": "/assets/images/build-01.avif"
+    },
+    {
+      "title": "Wild Country",
+      "model": "Jeep Wrangler JL",
+      "status": "ongoing",
+      "year": "In progress",
+      "description": "A current project taking shape with a focus on trail confidence and a distinctive stance.",
+      "work": ["Design and parts selection", "Suspension installation pending", "Wheel fitment pending", "Final detailing pending"],
+      "image": "/assets/images/build-02.avif"
+    },
+    {
+      "title": "Black Summit",
+      "model": "Jeep Wrangler JL",
+      "status": "completed",
+      "year": "2024",
+      "description": "A blacked-out build with an understated finish and a strong off-road presence.",
+      "work": ["Black exterior accents", "Wheel and tyre upgrade", "LED lighting", "Front-end protection"],
+      "image": "/assets/images/build-03.avif"
+    },
+    {
+      "title": "Trail Forge",
+      "model": "Jeep Gladiator",
+      "status": "ongoing",
+      "year": "In progress",
+      "description": "A Gladiator project being assembled for demanding routes and practical utility.",
+      "work": ["Build planning", "Suspension setup underway", "Utility accessories to be fitted", "Road testing pending"],
+      "image": "/assets/images/jeep-custom-builds.webp"
+    },
+    {
+      "title": "Stone Runner",
+      "model": "Jeep Wrangler JK",
+      "status": "completed",
+      "year": "2023",
+      "description": "A compact, capable trail build with practical protection and terrain-ready tyres.",
+      "work": ["All-terrain tyres", "Rock sliders", "Front recovery points", "Suspension tuning"],
+      "image": "/assets/images/jeep-restoration.webp"
+    },
+    {
+      "title": "Long Haul",
+      "model": "Jeep Gladiator",
+      "status": "ongoing",
+      "year": "In progress",
+      "description": "A long-distance adventure project currently moving through its planning and fitting stages.",
+      "work": ["Touring requirements defined", "Storage layout in progress", "Accessory fitment pending", "Final testing pending"],
+      "image": "/assets/images/jeep-sales-service.webp"
+    }
+  ]
+}

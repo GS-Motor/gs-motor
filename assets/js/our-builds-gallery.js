@@ -1,6 +1,7 @@
 
 /* =========================================
    GS MOTORS — OUR BUILDS GALLERY
+   Cards are built from content/builds.json
    ========================================= */
 
 (() => {
@@ -16,8 +17,6 @@
 
   if (!grid || !loadToggle || !modal) return;
 
-  const cards = Array.from(grid.querySelectorAll(".build-card"));
-
   const dialog = modal.querySelector(".build-modal__dialog");
   const modalImage = document.getElementById("build-modal-image");
   const modalStatus = document.getElementById("build-modal-status");
@@ -30,22 +29,101 @@
   const initialVisibleCount = 9;
   const loadStep = 3;
   const fallbackImage = "assets/images/offroad-4x4-top-view.png";
+  const dataUrl = "content/builds.json";
 
+  let cards = [];
   let visibleCount = initialVisibleCount;
   let lastFocusedElement = null;
+
+  function refreshScrollTriggers() {
+    if (window.ScrollTrigger) window.ScrollTrigger.refresh();
+  }
+
+  // =========================================
+  // BUILD THE CARDS FROM content/builds.json
+  // =========================================
+
+  function el(tag, className, text) {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text !== undefined) node.textContent = text;
+    return node;
+  }
+
+  function arrow(className) {
+    const node = el("span", className, "↗");
+    node.setAttribute("aria-hidden", "true");
+    return node;
+  }
+
+  function createCard(build) {
+    const title = build.title || "Untitled Build";
+    const model = build.model || "";
+    const isOngoing = build.status === "ongoing";
+    const work = Array.isArray(build.work) ? build.work : [];
+
+    const card = el("button", "build-card");
+    card.type = "button";
+    card.dataset.buildTitle = title;
+    card.dataset.buildModel = model;
+    card.dataset.buildStatus = isOngoing ? "ongoing" : "completed";
+    card.dataset.buildYear = build.year || "";
+    card.dataset.buildDescription = build.description || "";
+    card.dataset.buildWork = work
+      .map((item) => String(item).replace(/\|/g, "/"))
+      .join("|");
+
+    const media = el("span", "build-card__media");
+    const img = document.createElement("img");
+    img.src = build.image || fallbackImage;
+    img.alt = `${title} custom Jeep build${isOngoing ? " in progress" : ""}`;
+    img.loading = "lazy";
+    media.append(
+      img,
+      el("span", "build-card__status", isOngoing ? "Ongoing" : "Completed"),
+      arrow("build-card__open")
+    );
+
+    const info = el("span", "build-card__info");
+    const text = el("span");
+    text.append(
+      el("span", "build-card__name", title),
+      el("span", "build-card__model", model)
+    );
+    info.append(text, arrow("build-card__arrow"));
+
+    card.append(media, info);
+    return card;
+  }
+
+  async function loadBuilds() {
+    try {
+      const response = await fetch(dataUrl, { cache: "no-cache" });
+      if (!response.ok) return;
+
+      const data = await response.json();
+      if (!data || !Array.isArray(data.builds)) return;
+
+      grid.replaceChildren(...data.builds.map(createCard));
+    } catch (error) {
+      // If anything fails, the cards already in the HTML stay on the page.
+    }
+  }
 
   // =========================================
   // IMAGE FALLBACK
   // =========================================
 
-  grid.querySelectorAll("img").forEach((image) => {
-    image.addEventListener("error", function handleMissingImage() {
-      if (this.dataset.fallbackApplied === "true") return;
+  function setupImageFallback() {
+    grid.querySelectorAll("img").forEach((image) => {
+      image.addEventListener("error", function handleMissingImage() {
+        if (this.dataset.fallbackApplied === "true") return;
 
-      this.dataset.fallbackApplied = "true";
-      this.src = fallbackImage;
+        this.dataset.fallbackApplied = "true";
+        this.src = fallbackImage;
+      });
     });
-  });
+  }
 
   // =========================================
   // LOAD MORE / SEE LESS
@@ -58,7 +136,6 @@
 
     const allVisible = visibleCount >= cards.length;
 
-    // Hide the button when six or fewer cards exist.
     loadToggle.hidden = cards.length <= initialVisibleCount;
 
     loadToggle.setAttribute(
@@ -67,29 +144,21 @@
     );
 
     const buttonText = loadToggle.querySelector("span:first-child");
-    const buttonIcon = loadToggle.querySelector(".our-builds__load-icon");
 
     if (buttonText) {
-      buttonText.textContent = allVisible
-        ? "See Less"
-        : "Load More Builds";
+      buttonText.textContent = allVisible ? "See Less" : "Load More Builds";
     }
-
   }
 
   loadToggle.addEventListener("click", () => {
     if (visibleCount >= cards.length) {
-      // Collapse the gallery back to the first six builds.
       visibleCount = initialVisibleCount;
     } else {
-      // Reveal the next three builds, or fewer if fewer remain.
-      visibleCount = Math.min(
-        visibleCount + loadStep,
-        cards.length
-      );
+      visibleCount = Math.min(visibleCount + loadStep, cards.length);
     }
 
     renderGallery();
+    refreshScrollTriggers();
   });
 
   // =========================================
@@ -112,23 +181,15 @@
       : card.dataset.buildTitle || "Custom Jeep build";
 
     modalStatus.textContent = status;
-    modalModel.textContent =
-      card.dataset.buildModel || "Custom Jeep Build";
-
-    modalTitle.textContent =
-      card.dataset.buildTitle || "Untitled Build";
-
+    modalModel.textContent = card.dataset.buildModel || "Custom Jeep Build";
+    modalTitle.textContent = card.dataset.buildTitle || "Untitled Build";
     modalDescription.textContent =
       card.dataset.buildDescription || "Build details will be added soon.";
-
     modalYear.textContent = card.dataset.buildYear || "—";
 
-    // Populate the work list.
     modalWork.replaceChildren();
 
-    const workItems = (
-      card.dataset.buildWork || "Details to be added"
-    )
+    const workItems = (card.dataset.buildWork || "Details to be added")
       .split("|")
       .map((item) => item.trim())
       .filter(Boolean);
@@ -141,7 +202,6 @@
 
     modal.classList.add("is-open");
     modal.setAttribute("aria-hidden", "false");
-
     document.body.classList.add("build-modal-open");
 
     dialog.focus();
@@ -152,23 +212,19 @@
 
     modal.classList.remove("is-open");
     modal.setAttribute("aria-hidden", "true");
-
     document.body.classList.remove("build-modal-open");
 
-    if (
-      lastFocusedElement &&
-      typeof lastFocusedElement.focus === "function"
-    ) {
+    if (lastFocusedElement && typeof lastFocusedElement.focus === "function") {
       lastFocusedElement.focus();
     }
   }
 
-  // Open a popup when a build card is clicked.
-  cards.forEach((card) => {
-    card.addEventListener("click", () => openModal(card));
+  // One listener on the grid works for every card, old or new.
+  grid.addEventListener("click", (event) => {
+    const card = event.target.closest(".build-card");
+    if (card) openModal(card);
   });
 
-  // Close controls and CTA.
   modal.querySelectorAll("[data-modal-close]").forEach((control) => {
     control.addEventListener("click", closeModal);
   });
@@ -194,8 +250,7 @@
           "button, a[href], [tabindex]:not([tabindex='-1'])"
         )
       ).filter(
-        (element) =>
-          !element.disabled && element.offsetParent !== null
+        (element) => !element.disabled && element.offsetParent !== null
       );
 
       if (!focusable.length) return;
@@ -203,16 +258,10 @@
       const first = focusable[0];
       const last = focusable[focusable.length - 1];
 
-      if (
-        event.shiftKey &&
-        document.activeElement === first
-      ) {
+      if (event.shiftKey && document.activeElement === first) {
         event.preventDefault();
         last.focus();
-      } else if (
-        !event.shiftKey &&
-        document.activeElement === last
-      ) {
+      } else if (!event.shiftKey && document.activeElement === last) {
         event.preventDefault();
         first.focus();
       }
@@ -223,20 +272,19 @@
   // SCROLL REVEAL — REPLAY ON EVERY SCROLL
   // =========================================
 
-  const revealTargets = [
-    document.querySelector(".our-builds__header"),
-    ...cards,
-    document.querySelector(".our-builds__load-wrap")
-  ].filter(Boolean);
+  function setupReveal() {
+    const prefersReducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
 
-  const prefersReducedMotion = window.matchMedia(
-    "(prefers-reduced-motion: reduce)"
-  ).matches;
+    if (!("IntersectionObserver" in window) || prefersReducedMotion) return;
 
-  if (
-    "IntersectionObserver" in window &&
-    !prefersReducedMotion
-  ) {
+    const revealTargets = [
+      document.querySelector(".our-builds__header"),
+      ...cards,
+      document.querySelector(".our-builds__load-wrap")
+    ].filter(Boolean);
+
     const revealObserver = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
@@ -257,10 +305,7 @@
       element.classList.add("scroll-reveal");
 
       if (element.classList.contains("build-card")) {
-        element.style.setProperty(
-          "--reveal-delay",
-          `${(index % 3) * 110}ms`
-        );
+        element.style.setProperty("--reveal-delay", `${(index % 3) * 110}ms`);
       }
 
       revealObserver.observe(element);
@@ -268,11 +313,17 @@
   }
 
   // =========================================
-  // INITIALISE GALLERY
+  // START: load the builds, then set everything up
   // =========================================
 
-  renderGallery();
+  loadBuilds().then(() => {
+    cards = Array.from(grid.querySelectorAll(".build-card"));
 
+    setupImageFallback();
+    renderGallery();
+    setupReveal();
+    refreshScrollTriggers();
+  });
 })();
 
 
