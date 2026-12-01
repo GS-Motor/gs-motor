@@ -170,12 +170,13 @@
       "image": "/assets/images/jeep-sales-service.webp"
     },
     {
-      "title": "bdhfvbhdbvjb",
-      "model": "dfdfsb",
+      "title": "test jeep",
+      "model": "willy",
       "status": "completed",
-      "year": "sfgbvsdfb",
-      "description": "dfvsdfjkvbjhvbhjb",
-      "image": "/assets/images/builds/classic-willys-jeep.avif"
+      "year": "2020",
+      "description": "shdnbjcb jsdcbnmdsnc",
+      "image": "/assets/images/builds/jeep-sales-service.webp",
+      "work": []
     }
   ]
 }
