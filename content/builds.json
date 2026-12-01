@@ -168,15 +168,6 @@
         "Final testing pending"
       ],
       "image": "/assets/images/jeep-sales-service.webp"
-    },
-    {
-      "title": "test jeep",
-      "model": "willy",
-      "status": "completed",
-      "year": "2020",
-      "description": "shdnbjcb jsdcbnmdsnc",
-      "image": "/assets/images/builds/jeep-sales-service.webp",
-      "work": []
     }
   ]
 }
