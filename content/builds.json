@@ -1,20 +1,6 @@
 {
   "builds": [
     {
-      "title": "The Trailblazer",
-      "model": "Jeep Wrangler JL",
-      "status": "completed",
-      "year": "2025",
-      "description": "A purposeful all-terrain build with a confident stance and practical upgrades for weekend trails.",
-      "work": [
-        "Suspension lift",
-        "All-terrain wheels and tyres",
-        "Front bumper upgrade",
-        "Auxiliary lighting"
-      ],
-      "image": "/assets/images/build-01.avif"
-    },
-    {
       "title": "Desert Commander",
       "model": "Jeep Gladiator",
       "status": "ongoing",
@@ -42,6 +28,20 @@
         "Matte-black exterior finish"
       ],
       "image": "/assets/images/build-03.avif"
+    },
+    {
+      "title": "The Trailblazer",
+      "model": "Jeep Wrangler JL",
+      "status": "completed",
+      "year": "2025",
+      "description": "A purposeful all-terrain build with a confident stance and practical upgrades for weekend trails.",
+      "work": [
+        "Suspension lift",
+        "All-terrain wheels and tyres",
+        "Front bumper upgrade",
+        "Auxiliary lighting"
+      ],
+      "image": "/assets/images/build-01.avif"
     },
     {
       "title": "Red Ridge",
